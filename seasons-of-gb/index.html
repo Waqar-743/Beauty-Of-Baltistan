@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Four Seasons of Gilgit-Baltistan - Skardu, Khaplu, Hunza &amp; Deosai</title>
+  <meta name="description" content="A scroll-driven 4K 2.5D parallax journey through Spring apricot blossoms, Summer green poplar roads and Deosai wildflowers, Autumn golden foliage in Khaplu, and Winter snow across Gilgit-Baltistan." />
+  <meta name="theme-color" content="#0d161b" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="stage-loader" class="stage-loader" aria-hidden="true">
+    <div class="stage-loader__inner">
+      <span class="stage-loader__mark">Gilgit-Baltistan</span>
+      <span class="stage-loader__bar"></span>
+    </div>
+  </div>
+
+  <header class="corner-header" id="cornerHeader" inert>
+    <a class="brand-wordmark" href="#top" id="brandTopLink">
+      <svg class="brand-wordmark__svg" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="33" height="33" stroke="currentColor" stroke-opacity="0.38" stroke-width="1.2" />
+        <path d="M6 25 L13.5 13 L18.5 19.5 L24 10.5 L30.5 25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M8 29 H28" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" />
+      </svg>
+      <span>Seasons of GB</span>
+    </a>
+    <div class="corner-actions">
+      <button type="button" class="btn btn--ghost" data-open-dialog="autumn-dialog">Khaplu Autumn</button>
+      <button type="button" class="btn btn--solid" data-open-dialog="planner-dialog">Year Calendar</button>
+    </div>
+  </header>
+
+  <div class="progress-rail" id="progressRail" aria-hidden="true">
+    <div class="progress-rail__fill" id="progressFill"></div>
+  </div>
+
+  <main id="top">
+    <div class="stage" id="stage" aria-live="polite">
+
+      <!-- SEASON-REACTIVE ATMOSPHERIC PARTICLES (PETALS, POLLEN, AUTUMN LEAVES, SNOW) -->
+      <canvas class="season-canvas" id="seasonCanvas" aria-hidden="true"></canvas>
+
+      <!-- SCENE 1: OPENING COVER - KARAKORAM HIGHWAY & INDUS VALLEY -->
+      <section class="scene" id="scene-1" data-scene="1" aria-label="Four Seasons of Gilgit-Baltistan Opening">
+        <div class="layer-frame">
+          <img class="layer layer--scene" id="g1-scene" src="assets/layers/g1-scene-3840.webp" alt="Mountain highway curving beside the turquoise Indus River beneath snow-capped Karakoram peaks" width="3840" height="2160" fetchpriority="high" />
+          <div class="cover-title-wrap" id="coverTitleWrap">
+            <h1 class="cover-title" id="coverTitle">FOUR SEASONS</h1>
+          </div>
+          <img class="layer layer--mid" id="g1-mid" src="assets/layers/s1-mid-3840.webp" alt="" width="3840" height="2160" fetchpriority="high" />
+          <img class="layer layer--near" id="g1-near" src="assets/layers/s1-near-3840.webp" alt="" width="3840" height="2160" fetchpriority="high" />
+        </div>
+        <div class="beat beat--center-top" id="beat-1">
+          <h2 class="beat__title">One mountain road, four completely different worlds</h2>
+          <p class="beat__copy">Follow the valleys of Skardu, Khaplu, Shigar, Hunza, and Deosai as apricot blossoms, green poplars, blazing autumn gold, and winter snow remake every mile.</p>
+          <div class="beat__actions">
+            <button type="button" class="btn btn--solid" data-open-dialog="planner-dialog">Open Full-Year Calendar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 2: SPRING (MARCH - MAY) - SKARDU, CHUNDA & HUNZA BLOSSOMS -->
+      <section class="scene" id="scene-2" data-scene="2" aria-label="Spring in Skardu and Hunza">
+        <div class="layer-frame">
+          <img class="layer layer--scene" id="g2-scene" src="assets/layers/g2-scene-3840.webp" alt="Winding stone-walled road in Skardu and Hunza lined with pink and white apricot blossom trees" width="3840" height="2160" />
+          <img class="layer layer--mid" id="g2-mid" src="assets/layers/g2-mid-3840.webp" alt="" width="3840" height="2160" />
+          <img class="layer layer--near" id="g2-near" src="assets/layers/g2-near-3840.webp" alt="" width="3840" height="2160" />
+        </div>
+        <div class="beat beat--left" id="beat-2">
+          <h2 class="beat__title">Spring blossoms along the stone valley roads</h2>
+          <p class="beat__copy">From late March through May, millions of apricot, cherry, and almond trees burst into pink and white across Skardu, Chunda, Shigar, and Hunza beneath snowbound peaks.</p>
+          <div class="beat__actions">
+            <button type="button" class="btn btn--solid" data-open-dialog="spring-dialog">Spring Field Guide</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 3: SUMMER (JUNE - AUGUST) - DEOSAI & SKARDU-SHIGAR GREEN POPLARS -->
+      <section class="scene" id="scene-3" data-scene="3" aria-label="Summer in Skardu and Deosai">
+        <div class="layer-frame">
+          <img class="layer layer--scene" id="g3-scene" src="assets/layers/g3-scene-3840.webp" alt="Summer road lined with tall green poplar trees and alpine wildflowers beside a turquoise glacial stream" width="3840" height="2160" />
+          <img class="layer layer--mid" id="g3-mid" src="assets/layers/g3-mid-3840.webp" alt="" width="3840" height="2160" />
+          <img class="layer layer--near" id="g3-near" src="assets/layers/g3-near-3840.webp" alt="" width="3840" height="2160" />
+        </div>
+        <div class="beat beat--left" id="beat-3">
+          <h2 class="beat__title">Summer poplars and 4,100-meter wildflower plains</h2>
+          <p class="beat__copy">Between June and August, every high pass opens from Babusar Top to Khunjerab while green poplar avenues lead up to Deosai's rolling wildflower carpets and glacial rivers.</p>
+          <div class="beat__actions">
+            <button type="button" class="btn btn--solid" data-open-dialog="summer-dialog">Summer Route Guide</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 4: AUTUMN (LATE SEPTEMBER - EARLY NOVEMBER) - KHAPLU & SHYOK RIVER ROAD -->
+      <section class="scene" id="scene-4" data-scene="4" aria-label="Autumn in Khaplu and Shyok Valley">
+        <div class="layer-frame">
+          <img class="layer layer--scene" id="g4-scene" src="assets/layers/g4-scene-3840.webp" alt="Stone-walled Khaplu road along the turquoise Shyok River lined with blazing golden and crimson autumn trees" width="3840" height="2160" />
+          <img class="layer layer--mid" id="g4-mid" src="assets/layers/g4-mid-3840.webp" alt="" width="3840" height="2160" />
+          <img class="layer layer--near" id="g4-near" src="assets/layers/g4-near-3840.webp" alt="" width="3840" height="2160" />
+        </div>
+        <div class="beat beat--right" id="beat-4">
+          <h2 class="beat__title">Autumn fire along the Khaplu and Shyok road</h2>
+          <p class="beat__copy">Each October, towering poplars, apricot orchards, and willows across Khaplu, Skardu, and Hunza ignite into gold, burnt orange, and crimson beside mirror-still turquoise rivers.</p>
+          <div class="beat__actions">
+            <button type="button" class="btn btn--solid" data-open-dialog="autumn-dialog">Autumn Foliage Guide</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 5: WINTER (DECEMBER - FEBRUARY) - SKARDU & UPPER KACHURA IN SNOW -->
+      <section class="scene" id="scene-5" data-scene="5" aria-label="Winter in Skardu and Upper Kachura">
+        <div class="layer-frame">
+          <img class="layer layer--scene" id="g5-scene" src="assets/layers/g5-scene-3840.webp" alt="Snow-banked mountain road winding past frost-laden pine trees and frozen-edged Upper Kachura Lake" width="3840" height="2160" />
+          <img class="layer layer--mid" id="g5-mid" src="assets/layers/g5-mid-3840.webp" alt="" width="3840" height="2160" />
+          <img class="layer layer--near" id="g5-near" src="assets/layers/g5-near-3840.webp" alt="" width="3840" height="2160" />
+        </div>
+        <div class="beat beat--left" id="beat-5">
+          <h2 class="beat__title">Winter snow and frozen blue mountain lakes</h2>
+          <p class="beat__copy">From December through February, deep snowfall blankets Katpana desert dunes, Khaplu Palace, and Upper Kachura while bare poplars stand crisp under clear sub-zero skies.</p>
+          <div class="beat__actions">
+            <button type="button" class="btn btn--solid" data-open-dialog="winter-dialog">Winter Travel Guide</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 6: CLOSING FINALE - FULL YEAR PLANNER -->
+      <section class="scene" id="scene-6" data-scene="6" aria-label="Plan Your Season in Gilgit-Baltistan">
+        <div class="layer-frame">
+          <img class="layer layer--scene" id="g6-scene" src="assets/layers/s6-scene-3840.webp" alt="Starry night sky above the glowing town lights of Skardu valley" width="3840" height="2160" />
+          <img class="layer layer--mid" id="g6-mid" src="assets/layers/s6-mid-3840.webp" alt="" width="3840" height="2160" />
+          <img class="layer layer--near" id="g6-near-left" src="assets/layers/s6-near-left-3840.webp" alt="" width="3840" height="2160" />
+          <img class="layer layer--near" id="g6-near-right" src="assets/layers/s6-near-right-3840.webp" alt="" width="3840" height="2160" />
+        </div>
+        <div class="beat beat--finale" id="beat-6">
+          <h2 class="beat__title">Choose your season across Gilgit-Baltistan</h2>
+          <p class="beat__copy">Compare peak blossom weeks, open mountain passes, Khaplu autumn color windows, and winter snow routes across Skardu, Shigar, Khaplu, Hunza, and Deosai.</p>
+          <div class="beat__actions beat__actions--center">
+            <button type="button" class="btn btn--solid" data-open-dialog="planner-dialog">Full-Year Planner</button>
+            <button type="button" class="btn btn--ghost" data-open-dialog="spring-dialog">Spring</button>
+            <button type="button" class="btn btn--ghost" data-open-dialog="summer-dialog">Summer</button>
+            <button type="button" class="btn btn--ghost" data-open-dialog="autumn-dialog">Autumn</button>
+            <button type="button" class="btn btn--ghost" data-open-dialog="winter-dialog">Winter</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="scroll-track" id="scrollTrack" aria-hidden="true"></div>
+  </main>
+
+  <!-- SPRING DIALOG -->
+  <dialog class="modal" id="spring-dialog" aria-labelledby="springTitle">
+    <div class="modal__head">
+      <div>
+        <h2 class="modal__title" id="springTitle">Spring in Gilgit-Baltistan (Late March - May)</h2>
+        <p class="modal__sub">Apricot, cherry, peach, and almond blossoms lining valley roads under snowy peaks.</p>
+      </div>
+      <button type="button" class="modal__close" data-close-dialog aria-label="Close spring guide">Close</button>
+    </div>
+    <div class="modal__grid">
+      <article class="info-card">
+        <h3 class="info-card__title">Skardu, Chunda &amp; Shigar</h3>
+        <p class="info-card__meta">Late March - Mid April</p>
+        <p class="info-card__desc">Terraced orchards along the Chunda ridge and Shigar valley road burst into dense white and pale-pink apricot blooms framed by snow-covered Karakoram walls.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Hunza &amp; Nagar Valleys</h3>
+        <p class="info-card__meta">April Peak Blossom</p>
+        <p class="info-card__desc">Karimabad, Altit, and Hopper orchards glow pink against Ultar Sar and Rakaposhi while meltwater channels wake after winter frost.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Roads &amp; Passes</h3>
+        <p class="info-card__meta">Lower Roads Open</p>
+        <p class="info-card__desc">The Karakoram Highway and Skardu-Khaplu road stay open, while high passes such as Deosai Plains and Babusar Top remain snowbound until June.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Trees in Bloom</h3>
+        <p class="info-card__meta">Apricot, Cherry, Almond, Apple</p>
+        <p class="info-card__desc">Blossoms climb gradually with elevation, starting in lower Indus gorges in late March and reaching upper villages by early May.</p>
+      </article>
+    </div>
+  </dialog>
+
+  <!-- SUMMER DIALOG -->
+  <dialog class="modal" id="summer-dialog" aria-labelledby="summerTitle">
+    <div class="modal__head">
+      <div>
+        <h2 class="modal__title" id="summerTitle">Summer in Gilgit-Baltistan (June - August)</h2>
+        <p class="modal__sub">Every high mountain pass opens, poplars turn emerald, and Deosai erupts in wildflowers.</p>
+      </div>
+      <button type="button" class="modal__close" data-close-dialog aria-label="Close summer guide">Close</button>
+    </div>
+    <div class="modal__grid">
+      <article class="info-card">
+        <h3 class="info-card__title">Deosai National Park (4,100 m)</h3>
+        <p class="info-card__meta">Late June - August</p>
+        <p class="info-card__desc">One of the highest plateaus on Earth thaws into rolling meadows of purple, gold, and white alpine wildflowers around Sheosar Lake, home to the Himalayan brown bear.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Skardu-Shigar &amp; Khaplu Green Roads</h3>
+        <p class="info-card__meta">Lush Poplar Avenues</p>
+        <p class="info-card__desc">Tall green poplars, willows, and fruit-heavy apricot and mulberry trees shade village roads beside surging turquoise glacial meltwater rivers.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">All High Passes Open</h3>
+        <p class="info-card__meta">Babusar, Deosai, Khunjerab</p>
+        <p class="info-card__desc">Peak window for overland circuits across Babusar Top, Deosai, and Khunjerab Pass as well as treks to K2 Base Camp and Fairy Meadows.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Summer Harvest</h3>
+        <p class="info-card__meta">Fresh Apricots &amp; Cherries</p>
+        <p class="info-card__desc">Orchards across Skardu, Khaplu, and Hunza ripen with sweet mountain cherries, mulberries, and sun-dried golden apricots.</p>
+      </article>
+    </div>
+  </dialog>
+
+  <!-- AUTUMN DIALOG -->
+  <dialog class="modal" id="autumn-dialog" aria-labelledby="autumnTitle">
+    <div class="modal__head">
+      <div>
+        <h2 class="modal__title" id="autumnTitle">Autumn in Khaplu &amp; Baltistan (Late Sept - Early Nov)</h2>
+        <p class="modal__sub">Blazing golden poplars, crimson apricot orchards, and crystal-clear turquoise rivers.</p>
+      </div>
+      <button type="button" class="modal__close" data-close-dialog aria-label="Close autumn guide">Close</button>
+    </div>
+    <div class="modal__grid">
+      <article class="info-card">
+        <h3 class="info-card__title">Khaplu &amp; Shyok River Road</h3>
+        <p class="info-card__meta">Mid to Late October Peak</p>
+        <p class="info-card__desc">The stone-walled road into Khaplu alongside the Shyok River glows in layered gold, burnt orange, and rust beneath freshly snow-dusted Masherbrum peaks.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Skardu, Kachura &amp; Basho</h3>
+        <p class="info-card__meta">Mirror Lakes &amp; Golden Poplars</p>
+        <p class="info-card__desc">Crisp dry air turns Upper and Lower Kachura lakes into deep turquoise mirrors reflecting blazing yellow poplar rows and red-gold orchard canopies.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Hunza, Nagar &amp; Phander</h3>
+        <p class="info-card__meta">October Color Wave</p>
+        <p class="info-card__desc">From Phander Lake to Passu and Karimabad, terraced hillsides turn into a patchwork of gold, copper, and deep crimson under cloudless blue skies.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Road &amp; Pass Window</h3>
+        <p class="info-card__meta">Open Through October</p>
+        <p class="info-card__desc">Valley highways remain clear and quiet while high passes like Deosai and Babusar prepare to close with the first late-October snowstorms.</p>
+      </article>
+    </div>
+  </dialog>
+
+  <!-- WINTER DIALOG -->
+  <dialog class="modal" id="winter-dialog" aria-labelledby="winterTitle">
+    <div class="modal__head">
+      <div>
+        <h2 class="modal__title" id="winterTitle">Winter in Gilgit-Baltistan (December - February)</h2>
+        <p class="modal__sub">Deep powder snow, frozen blue alpine lakes, and stark mountain stillness.</p>
+      </div>
+      <button type="button" class="modal__close" data-close-dialog aria-label="Close winter guide">Close</button>
+    </div>
+    <div class="modal__grid">
+      <article class="info-card">
+        <h3 class="info-card__title">Skardu, Upper Kachura &amp; Katpana</h3>
+        <p class="info-card__meta">Frozen Lakes &amp; White Dunes</p>
+        <p class="info-card__desc">Fresh snowfall blankets the high-altitude sand dunes of Katpana Cold Desert while Upper Kachura and Satpara freeze along their turquoise edges.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Khaplu Palace &amp; Shigar Fort</h3>
+        <p class="info-card__meta">Snow on Carved Cedar Eaves</p>
+        <p class="info-card__desc">Historic stone-and-timber forts rest under thick winter snow while bare poplar silhouettes stand sharp against sunlit Karakoram cliffs.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Winter Roads &amp; Flights</h3>
+        <p class="info-card__meta">High Passes Closed</p>
+        <p class="info-card__desc">Deosai, Babusar Top, and Khunjerab are sealed by deep snow; Skardu and Hunza stay reachable via weather-permitting flights or careful winter KKH driving.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Winter Atmosphere</h3>
+        <p class="info-card__meta">Sub-Zero Clarity</p>
+        <p class="info-card__desc">Tourist crowds vanish, leaving crisp blue skies, wood-smoke hearths, salted butter tea, and local frozen-lake ice hockey matches.</p>
+      </article>
+    </div>
+  </dialog>
+
+  <!-- FULL YEAR PLANNER DIALOG -->
+  <dialog class="modal" id="planner-dialog" aria-labelledby="plannerTitle">
+    <div class="modal__head">
+      <div>
+        <h2 class="modal__title" id="plannerTitle">Four-Season Gilgit-Baltistan Calendar</h2>
+        <p class="modal__sub">Quick comparison of peak months, foliage, iconic places, and road status.</p>
+      </div>
+      <button type="button" class="modal__close" data-close-dialog aria-label="Close full-year calendar">Close</button>
+    </div>
+    <div class="modal__grid">
+      <article class="info-card">
+        <h3 class="info-card__title">Spring (Late Mar - May)</h3>
+        <p class="info-card__meta">Skardu, Chunda, Shigar, Hunza</p>
+        <p class="info-card__desc">Pink and white apricot, cherry, and almond blossoms along stone valley roads. Karakoram Highway open; high passes still under winter snow.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Summer (Jun - Aug)</h3>
+        <p class="info-card__meta">Deosai, Skardu, Shigar, Fairy Meadows</p>
+        <p class="info-card__desc">Tall green poplar avenues, 4,100-meter Deosai wildflowers, turquoise meltwater rivers. Every mountain road and high pass is fully open.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Autumn (Late Sep - Early Nov)</h3>
+        <p class="info-card__meta">Khaplu, Shyok Road, Kachura, Hunza</p>
+        <p class="info-card__desc">Blazing golden, burnt-orange, and crimson poplars and apricot trees reflecting in calm turquoise water. Valley roads clear; high passes close near November.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Winter (Dec - Feb)</h3>
+        <p class="info-card__meta">Skardu, Katpana, Upper Kachura, Khaplu</p>
+        <p class="info-card__desc">Deep snow on pine boughs, bare frost-coated poplars, and frozen lake edges. High passes closed; accessible via winter flights or KKH with chains.</p>
+      </article>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

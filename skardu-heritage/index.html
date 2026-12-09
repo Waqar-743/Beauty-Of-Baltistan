@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skardu - Heritage, Culture, Sports &amp; Independence</title>
+  <meta name="description" content="A scroll-driven 4K 2.5D parallax journey through Skardu, Gilgit-Baltistan: Kharpocho Fort, Shigar Fort, Manthal Buddha Rock, Balti music and craft, freestyle mountain polo, Sarfaranga Cold Desert Rally, and the August 14, 1948 liberation of Skardu." />
+  <meta name="theme-color" content="#0d161b" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="stage-loader" class="stage-loader" aria-hidden="true">
+    <div class="stage-loader__inner">
+      <span class="stage-loader__mark">Skardu</span>
+      <span class="stage-loader__bar"></span>
+    </div>
+  </div>
+
+  <header class="corner-header" id="cornerHeader" inert>
+    <a class="brand-wordmark" href="#top" id="brandTopLink">
+      <svg class="brand-wordmark__svg" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="33" height="33" stroke="currentColor" stroke-opacity="0.38" stroke-width="1.2" />
+        <path d="M6 25 L13.5 13 L18.5 19.5 L24 10.5 L30.5 25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M8 29 H28" stroke="#d98448" stroke-width="1.6" stroke-linecap="round" />
+      </svg>
+      <span>Skardu</span>
+    </a>
+    <div class="corner-actions">
+      <button type="button" class="btn btn--ghost" data-open-dialog="places-dialog">Historic Sites</button>
+      <button type="button" class="btn btn--solid" data-open-dialog="independence-dialog">August 14, 1948</button>
+    </div>
+  </header>
+
+  <div class="progress-rail" id="progressRail" aria-hidden="true">
+    <div class="progress-rail__fill" id="progressFill"></div>
+  </div>
+
+  <main id="top">
+    <div class="stage" id="stage" aria-live="polite">
+
+      <!-- SCENE 1: OPENING COVER - SKARDU VALLEY TWILIGHT -->
+      <section class="scene" id="scene-1" data-scene="1" aria-label="Skardu Opening">
+        <div class="layer-frame">
+          <img class="layer layer--scene" id="s1-scene" src="assets/layers/s1-scene-3840.webp" alt="Twilight over Skardu valley and Karakoram peaks" width="3840" height="2160" fetchpriority="high" />
+          <div class="cover-title-wrap" id="coverTitleWrap">
+            <h1 class="cover-title" id="coverTitle">SKARDU</h1>
+          </div>
+          <img class="layer layer--mid" id="s1-mid" src="assets/layers/s1-mid-3840.webp" alt="" width="3840" height="2160" fetchpriority="high" />
+          <img class="layer layer--near" id="s1-near" src="assets/layers/s1-near-3840.webp" alt="" width="3840" height="2160" fetchpriority="high" />
+        </div>
+        <div class="beat beat--center-top" id="beat-1">
+          <h2 class="beat__title">Where the Indus bends beneath snow peaks</h2>
+          <p class="beat__copy">At 2,500 meters in Gilgit-Baltistan, Skardu carries centuries of stone forts, Tibetan-rooted Balti song, galloping mountain polo, and hard-won freedom.</p>
+          <div class="beat__actions">
+            <button type="button" class="btn btn--solid" data-open-dialog="places-dialog">Explore Historic Sites</button>
+            <button type="button" class="btn btn--ghost" data-open-dialog="culture-dialog">Balti Culture</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 2: HISTORIC STRONGHOLDS - KHARPOCHO FORT, SHIGAR FORT & MANTHAL -->
+      <section class="scene" id="scene-2" data-scene="2" aria-label="Historic Places of Skardu">
+        <div class="layer-frame">
+          <img class="layer layer--scene" id="h2-scene" src="assets/layers/h2-scene-3840.webp" alt="Kharpocho Fort perched on a granite cliff above Skardu and the Indus River at twilight" width="3840" height="2160" />
+          <img class="layer layer--mid" id="h2-mid" src="assets/layers/s2-mid-3840.webp" alt="" width="3840" height="2160" />
+          <img class="layer layer--near" id="h2-near" src="assets/layers/s2-near-3840.webp" alt="" width="3840" height="2160" />
+        </div>
+        <div class="beat beat--left" id="beat-2">
+          <h2 class="beat__title">Four centuries of cliff forts and carved stone</h2>
+          <p class="beat__copy">Built in the late 16th century by King Ali Sher Khan Anchan, Kharpocho Fort watches over the Indus alongside 400-year-old Shigar Fort and the 8th-century Manthal Buddha Rock.</p>
+          <div class="beat__actions">
+            <button type="button" class="btn btn--solid" data-open-dialog="places-dialog">Historic Places Guide</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 3: BALTI CULTURE, MUSIC & CRAFT -->
+      <section class="scene" id="scene-3" data-scene="3" aria-label="Balti Culture and Traditions">
+        <div class="layer-frame">
+          <img class="layer layer--scene" id="h3-scene" src="assets/layers/h3-scene-3840.webp" alt="Balti musicians playing dhol and surnai as a dancer performs the Ghaspa sword dance in Skardu" width="3840" height="2160" />
+          <img class="layer layer--mid" id="h3-mid" src="assets/layers/h3-mid-3840.webp" alt="" width="3840" height="2160" />
+          <img class="layer layer--near" id="h3-near" src="assets/layers/h3-near-3840.webp" alt="" width="3840" height="2160" />
+        </div>
+        <div class="beat beat--left" id="beat-3">
+          <h2 class="beat__title">Balti song, cedar craft, and butter tea</h2>
+          <p class="beat__copy">In courtyard gatherings lit by brass lanterns, the Ghaspa sword dance rises to dhol and surnai while guests share salted paiyu cha, chapshuro, and orchard-dried apricots.</p>
+          <div class="beat__actions">
+            <button type="button" class="btn btn--solid" data-open-dialog="culture-dialog">Culture &amp; Traditions</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 4: POPULAR SPORTS - FREESTYLE MOUNTAIN POLO & SARFARANGA RALLY -->
+      <section class="scene" id="scene-4" data-scene="4" aria-label="Popular Sports in Skardu">
+        <div class="layer-frame">
+          <img class="layer layer--scene" id="h4-scene" src="assets/layers/h4-scene-3840.webp" alt="Balti riders in woollen caps playing traditional freestyle mountain polo in Skardu" width="3840" height="2160" />
+          <img class="layer layer--mid" id="h4-mid" src="assets/layers/h4-mid-3840.webp" alt="" width="3840" height="2160" />
+          <img class="layer layer--near" id="h4-near" src="assets/layers/s4-near-3840.webp" alt="" width="3840" height="2160" />
+        </div>
+        <div class="beat beat--right" id="beat-4">
+          <h2 class="beat__title">Freestyle mountain polo and cold-desert thunder</h2>
+          <p class="beat__copy">From fast, no-rules mountain polo played to live drums on high valley grounds to the annual Sarfaranga Cold Desert Rally across 2,200-meter dunes, sport in Skardu is pure altitude.</p>
+          <div class="beat__actions">
+            <button type="button" class="btn btn--solid" data-open-dialog="sports-dialog">Sports &amp; Festivals</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 5: INDEPENDENCE DAY - AUGUST 14, 1948 & NOVEMBER 1 -->
+      <section class="scene" id="scene-5" data-scene="5" aria-label="Skardu Independence Day and Liberation">
+        <div class="layer-frame">
+          <img class="layer layer--scene" id="h5-scene" src="assets/layers/h5-scene-3840.webp" alt="Pakistan flag flying above Skardu valley beside a torch-lit martyrs memorial at twilight" width="3840" height="2160" />
+          <img class="layer layer--mid" id="h5-mid" src="assets/layers/h5-mid-3840.webp" alt="" width="3840" height="2160" />
+          <img class="layer layer--near" id="h5-near" src="assets/layers/s3-near-3840.webp" alt="" width="3840" height="2160" />
+        </div>
+        <div class="beat beat--left" id="beat-5">
+          <h2 class="beat__title">August 14, 1948: the liberation of Skardu</h2>
+          <p class="beat__copy">After a six-month winter and summer siege by local volunteers and scouts, Skardu Fort surrendered on August 14, 1948, completing Baltistan's liberation alongside November 1 Independence Day.</p>
+          <div class="beat__actions">
+            <button type="button" class="btn btn--solid" data-open-dialog="independence-dialog">Liberation Timeline</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 6: CLOSING FINALE - STARLIGHT OVER SKARDU -->
+      <section class="scene" id="scene-6" data-scene="6" aria-label="Skardu Starlight Finale">
+        <div class="layer-frame">
+          <img class="layer layer--scene" id="s6-scene" src="assets/layers/s6-scene-3840.webp" alt="Starry night sky above the glowing town lights of Skardu" width="3840" height="2160" />
+          <img class="layer layer--mid" id="s6-mid" src="assets/layers/s6-mid-3840.webp" alt="" width="3840" height="2160" />
+          <img class="layer layer--near" id="s6-near-left" src="assets/layers/s6-near-left-3840.webp" alt="" width="3840" height="2160" />
+          <img class="layer layer--near" id="s6-near-right" src="assets/layers/s6-near-right-3840.webp" alt="" width="3840" height="2160" />
+        </div>
+        <div class="beat beat--finale" id="beat-6">
+          <h2 class="beat__title">A valley written in granite, song, and starlight</h2>
+          <p class="beat__copy">Explore the complete field notes on Skardu's centuries-old strongholds, Balti cultural traditions, high-altitude sports, and liberation history.</p>
+          <div class="beat__actions beat__actions--center">
+            <button type="button" class="btn btn--solid" data-open-dialog="places-dialog">Historic Places</button>
+            <button type="button" class="btn btn--ghost" data-open-dialog="culture-dialog">Culture</button>
+            <button type="button" class="btn btn--ghost" data-open-dialog="sports-dialog">Sports</button>
+            <button type="button" class="btn btn--ghost" data-open-dialog="independence-dialog">Independence</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOLID ARCHITECTURAL TRANSITION SPINE FOR S2 -> S3 WIPE -->
+      <div class="wipe-overlay" id="wipePillarWrap" aria-hidden="true">
+        <div class="layer-frame">
+          <img class="layer" id="wipe-pillar" src="assets/layers/s2-near-3840.webp" alt="" width="3840" height="2160" />
+        </div>
+      </div>
+
+    </div>
+
+    <div class="scroll-track" id="scrollTrack" aria-hidden="true"></div>
+  </main>
+
+  <!-- HISTORIC PLACES DIALOG -->
+  <dialog class="modal" id="places-dialog" aria-labelledby="placesDialogTitle">
+    <div class="modal__head">
+      <div>
+        <h2 class="modal__title" id="placesDialogTitle">Historic Places of Skardu &amp; Baltistan</h2>
+        <p class="modal__sub">Stone strongholds, royal wooden palaces, and pre-Islamic granite carvings across the valley.</p>
+      </div>
+      <button type="button" class="modal__close" data-close-dialog aria-label="Close historic places">Close</button>
+    </div>
+    <div class="modal__grid">
+      <article class="info-card">
+        <h3 class="info-card__title">Kharpocho Fort (King of Forts)</h3>
+        <p class="info-card__meta">Late 16th Century - Skardu Cliff</p>
+        <p class="info-card__desc">Built by the Maqpon ruler King Ali Sher Khan Anchan atop a sheer ridge overlooking Skardu town and the Indus River. Its stone battlements guarded the ancient caravan routes into Ladakh and Tibet.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Shigar Fort (Fong-Khar)</h3>
+        <p class="info-card__meta">17th Century - Shigar Valley</p>
+        <p class="info-card__desc">Known in Balti as Fong-Khar, the Palace on the Rock, this 400-year-old residence of the Amacha Dynasty showcases timber-laced stone masonry, carved walnut verandas, and terraced orchard gardens.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Manthal Buddha Rock</h3>
+        <p class="info-card__meta">8th Century AD - Manthal Village</p>
+        <p class="info-card__desc">A towering granite boulder etched with a serene seated Buddha surrounded by attendants and Tibetan inscriptions, marking Baltistan's role along early Buddhist pilgrimage trails.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Chaqchan Mosque &amp; Khaplu Palace</h3>
+        <p class="info-card__meta">14th &amp; 19th Centuries - Ghanche</p>
+        <p class="info-card__desc">Founded by Mir Sayyid Ali Hamadani, Chaqchan is among the oldest mosques in Baltistan, blending Kashmiri, Persian, and Tibetan woodcraft beside the grand Yabgo royal palace of Khaplu.</p>
+      </article>
+    </div>
+  </dialog>
+
+  <!-- BALTI CULTURE DIALOG -->
+  <dialog class="modal" id="culture-dialog" aria-labelledby="cultureDialogTitle">
+    <div class="modal__head">
+      <div>
+        <h2 class="modal__title" id="cultureDialogTitle">Balti Culture, Music &amp; Craft</h2>
+        <p class="modal__sub">Living traditions shaped by high-mountain winters, Sufi hospitality, and Tibetan-rooted language.</p>
+      </div>
+      <button type="button" class="modal__close" data-close-dialog aria-label="Close culture guide">Close</button>
+    </div>
+    <div class="modal__grid">
+      <article class="info-card">
+        <h3 class="info-card__title">Ghaspa Sword Dance &amp; Folk Music</h3>
+        <p class="info-card__meta">Dhol, Damal &amp; Surnai</p>
+        <p class="info-card__desc">Traditional celebrations erupt with the rhythmic pulse of dhol drums and piercing surnai reeds as dancers perform the martial Ghaspa sword dance and ceremonial circle steps.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Nating Caps &amp; Hand-Loomed Patti</h3>
+        <p class="info-card__meta">Balti Dress &amp; Textiles</p>
+        <p class="info-card__desc">Men wear the rolled woollen nating cap, often adorned with a white feather plume on festival days, paired with warm hand-spun patti woollen chogas and local gemstone work.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Balti Kitchen &amp; Apricot Orchards</h3>
+        <p class="info-card__meta">Paiyu Cha, Mamtu &amp; Marzan</p>
+        <p class="info-card__desc">Hospitality starts with salted pink butter tea (paiyu cha), steamed mamtu dumplings, savoury chapshuro flatbreads, marzan barley porridge, and sun-dried golden apricots from every village.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">The Balti Language</h3>
+        <p class="info-card__meta">Archaic Tibetic Heritage</p>
+        <p class="info-card__desc">Spoken across Skardu, Shigar, Khaplu, and Rondu, Balti preserves classical Tibetan consonants and poetic oral epics passed down through generations of mountain storytellers.</p>
+      </article>
+    </div>
+  </dialog>
+
+  <!-- SPORTS & FESTIVALS DIALOG -->
+  <dialog class="modal" id="sports-dialog" aria-labelledby="sportsDialogTitle">
+    <div class="modal__head">
+      <div>
+        <h2 class="modal__title" id="sportsDialogTitle">Popular Sports &amp; High-Altitude Events</h2>
+        <p class="modal__sub">Equestrian speed, cold-desert rallies, and the world's highest alpine expeditions.</p>
+      </div>
+      <button type="button" class="modal__close" data-close-dialog aria-label="Close sports guide">Close</button>
+    </div>
+    <div class="modal__grid">
+      <article class="info-card">
+        <h3 class="info-card__title">Freestyle Mountain Polo</h3>
+        <p class="info-card__meta">The Game of Kings</p>
+        <p class="info-card__desc">Played six-a-side on fast mountain ponies with zero fouls and continuous live dhol and surnai music. Every goal earns the scorer a thrilling solo gallop (tampok) down the field to strike the ball mid-air.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Sarfaranga Cold Desert Rally</h3>
+        <p class="info-card__meta">2,226 Meters - Shigar &amp; Skardu</p>
+        <p class="info-card__desc">Held annually across the world's highest cold desert where pale wind-carved sand dunes meet snow-crowned Karakoram ridges, drawing 4x4 rally racers, motocross riders, and cultural pavilions.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Karakoram Mountaineering</h3>
+        <p class="info-card__meta">Gateway to K2 &amp; Eight-Thousanders</p>
+        <p class="info-card__desc">Skardu is the historic base for expeditions heading up the Baltoro Glacier toward K2 (8,611 m), Broad Peak, and Gasherbrum I and II, led by world-renowned Balti high-altitude porters and climbers.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Winter Ice Hockey &amp; Archery</h3>
+        <p class="info-card__meta">Frozen Lakes &amp; Village Grounds</p>
+        <p class="info-card__desc">When winter freezes high alpine ponds and valley meadows, local youth gather for spirited mountain ice hockey tournaments alongside traditional village archery contests.</p>
+      </article>
+    </div>
+  </dialog>
+
+  <!-- INDEPENDENCE DAY & LIBERATION DIALOG -->
+  <dialog class="modal" id="independence-dialog" aria-labelledby="independenceDialogTitle">
+    <div class="modal__head">
+      <div>
+        <h2 class="modal__title" id="independenceDialogTitle">Independence Day &amp; Baltistan Liberation</h2>
+        <p class="modal__sub">From the November 1, 1947 uprising to the August 14, 1948 liberation of Skardu Fort.</p>
+      </div>
+      <button type="button" class="modal__close" data-close-dialog aria-label="Close independence timeline">Close</button>
+    </div>
+    <div class="modal__grid">
+      <article class="info-card">
+        <h3 class="info-card__title">November 1, 1947</h3>
+        <p class="info-card__meta">Gilgit-Baltistan Independence Day</p>
+        <p class="info-card__desc">The Gilgit Scouts and local volunteers rose against Dogra rule, freeing Gilgit and declaring accession to Pakistan. Today November 1 is celebrated across Gilgit-Baltistan as official Independence Day.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">February to August 1948</h3>
+        <p class="info-card__meta">The Siege of Skardu</p>
+        <p class="info-card__desc">Local Balti fighters, the Ibex Force, and Chitral Scouts laid a grueling six-month mountain siege through bitter winter passes and summer heat around the fortified Skardu garrison.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">August 14, 1948</h3>
+        <p class="info-card__meta">Liberation of Skardu &amp; Baltistan</p>
+        <p class="info-card__desc">On Pakistan's first independence anniversary, the garrison at Skardu Fort surrendered, finalizing the liberation of Baltistan. Skardu remembers August 14 with deep local pride as its own Liberation Day.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Yadgar-e-Shuhada Commemorations</h3>
+        <p class="info-card__meta">Parades, Wreaths &amp; Polo Festivals</p>
+        <p class="info-card__desc">Each August 14 and November 1, communities gather at martyrs' memorials across Baltistan and Chinar Bagh to lay wreaths, hoist the flag, light evening torches, and host celebratory polo matches.</p>
+      </article>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
