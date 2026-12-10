@@ -5,8 +5,8 @@ A gallery of three hand-built websites about Gilgit-Baltistan.
 | Site | Folder | What it is |
 | --- | --- | --- |
 | The Line to K2 | `line-to-k2/` | A hand-drawn journey. One red pencil line runs from Skardu to the summit of K2 as you scroll. |
-| Four Seasons | `seasons-of-gb/` | A painted truck drives one road through spring, summer, autumn and winter as you scroll. |
-| Skardu Heritage | `skardu-heritage/` | One unbroken walk: through a fort gate, a lantern-lit lane, a timber hall and an ice cave to a lake under the stars. |
+| Four Seasons | `seasons-of-gb/` | A first-person walk through one year as you scroll: blossom road, garden, autumn trees, village, snowy trail, summit. |
+| Skardu Heritage | `skardu-heritage/` | Nine layered scenes of Skardu, from Kharpocho Fort to mountain polo, the cold desert and Kachura Lake. |
 
 ## Run it
 

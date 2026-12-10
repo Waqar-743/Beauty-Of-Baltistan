@@ -3,38 +3,327 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Skardu</title>
-  <meta name="description" content="Scroll through a fort gate and keep going: one unbroken journey in pictures through Skardu, Gilgit-Baltistan." />
-  <meta name="theme-color" content="#0b1420" />
+  <title>Skardu - Heritage, Culture, Sports &amp; Independence</title>
+  <meta name="description" content="A scroll journey through Skardu: forts, music, polo, cold desert, Deosai, Kachura Lake and a sky full of stars." />
+  <meta name="theme-color" content="#0d161b" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700&family=Gloock&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main>
-    <div class="stage" id="stage">
-      <!-- nearest picture is on top; each one has a real hole where its doorway is -->
-      <div class="room" data-hole=".501 .594 .144 .35 1.1"><img data-img="gate" alt="The stone gateway of a Balti fort at blue hour, snow peaks above its battlements" /></div>
-      <div class="room" data-hole=".5005 .568 .09 .22 1.45"><img data-img="lane" alt="A village lane lit by brass lanterns, blossom overhead" /></div>
-      <div class="room" data-hole=".5 .436 .18 .25 1.08"><img data-img="hall" alt="A carved timber hall with red carpets, samovars and a fire" /></div>
-      <div class="room" data-hole=".5015 .555 .229 .229 1.75"><img data-img="cave" alt="Inside a blue glacier ice cave" /></div>
-      <div class="room"><img data-img="lake" alt="A lantern-lit boat on a still lake under the Milky Way" /></div>
-      <div class="glow" id="glow" aria-hidden="true"></div>
-      <canvas id="fx" aria-hidden="true"></canvas>
-      <h1 id="name">Skardu</h1>
+  <div id="stage-loader" class="stage-loader" aria-hidden="true">
+    <div class="stage-loader__inner">
+      <span class="stage-loader__mark">Skardu</span>
+      <span class="stage-loader__bar"></span>
     </div>
-    <div class="track" aria-hidden="true"></div>
+  </div>
+
+  <header class="corner-header" id="cornerHeader" inert>
+    <a class="brand-wordmark" href="#top" id="brandTopLink">
+      <svg class="brand-wordmark__svg" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="33" height="33" stroke="currentColor" stroke-opacity="0.38" stroke-width="1.2" />
+        <path d="M6 25 L13.5 13 L18.5 19.5 L24 10.5 L30.5 25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M8 29 H28" stroke="#d98448" stroke-width="1.6" stroke-linecap="round" />
+      </svg>
+      <span>Skardu</span>
+    </a>
+    <div class="corner-actions">
+      <a class="btn btn--ghost" href="../index.html">All sites</a>
+      <button type="button" class="btn btn--ghost" data-open-dialog="places-dialog">Places</button>
+      <button type="button" class="btn btn--solid" data-open-dialog="independence-dialog">1948</button>
+    </div>
+  </header>
+
+  <div class="progress-rail" id="progressRail" aria-hidden="true">
+    <div class="progress-rail__fill" id="progressFill"></div>
+  </div>
+
+  <main id="top">
+    <div class="stage" id="stage" aria-live="polite">
+
+      <!-- SCENE 1: OPENING COVER - SKARDU VALLEY TWILIGHT -->
+      <section class="scene" id="scene-1" data-scene="1" aria-label="Skardu Opening">
+        <div class="layer-frame">
+          <img class="layer layer--scene" id="s1-scene" src="assets/layers/s1-scene-1920.webp" srcset="assets/layers/s1-scene-1920.webp 1920w, assets/layers/s1-scene-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="Twilight over Skardu valley and Karakoram peaks" width="3840" height="2160" fetchpriority="high" />
+          <div class="cover-title-wrap" id="coverTitleWrap">
+            <h1 class="cover-title" id="coverTitle">SKARDU</h1>
+          </div>
+          <img class="layer layer--mid" id="s1-mid" src="assets/layers/s1-mid-1920.webp" srcset="assets/layers/s1-mid-1920.webp 1920w, assets/layers/s1-mid-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="" width="3840" height="2160" fetchpriority="high" />
+          <img class="layer layer--near" id="s1-near" src="assets/layers/s1-near-1920.webp" srcset="assets/layers/s1-near-1920.webp 1920w, assets/layers/s1-near-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="" width="3840" height="2160" fetchpriority="high" />
+        </div>
+        <div class="beat beat--center-top" id="beat-1">
+          <h2 class="beat__title">Where the Indus bends</h2>
+          
+          <div class="beat__actions">
+            <button type="button" class="btn btn--solid" data-open-dialog="places-dialog">Historic places</button>
+            <button type="button" class="btn btn--ghost" data-open-dialog="culture-dialog">Culture</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 2: HISTORIC STRONGHOLDS - KHARPOCHO FORT, SHIGAR FORT & MANTHAL -->
+      <section class="scene" id="scene-2" data-scene="2" aria-label="Historic Places of Skardu">
+        <div class="layer-frame">
+          <img class="layer layer--scene" id="h2-scene" src="assets/layers/h2-scene-1920.webp" srcset="assets/layers/h2-scene-1920.webp 1920w, assets/layers/h2-scene-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="Kharpocho Fort perched on a granite cliff above Skardu and the Indus River at twilight" width="3840" height="2160" />
+          <img class="layer layer--mid" id="h2-mid" src="assets/layers/s2-mid-1920.webp" srcset="assets/layers/s2-mid-1920.webp 1920w, assets/layers/s2-mid-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="" width="3840" height="2160" />
+          <img class="layer layer--near" id="h2-near" src="assets/layers/s2-near-1920.webp" srcset="assets/layers/s2-near-1920.webp 1920w, assets/layers/s2-near-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="" width="3840" height="2160" />
+        </div>
+        <div class="beat beat--left" id="beat-2">
+          <h2 class="beat__title">Kharpocho Fort</h2>
+          <p class="beat__copy">Four centuries above the Indus.</p>
+          <div class="beat__actions">
+            <button type="button" class="btn btn--solid" data-open-dialog="places-dialog">See the places</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 3: BALTI CULTURE, MUSIC & CRAFT -->
+      <section class="scene" id="scene-3" data-scene="3" aria-label="Balti Culture and Traditions">
+        <div class="layer-frame">
+          <img class="layer layer--scene" id="h3-scene" src="assets/layers/h3-scene-1920.webp" srcset="assets/layers/h3-scene-1920.webp 1920w, assets/layers/h3-scene-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="Balti musicians playing dhol and surnai as a dancer performs the Ghaspa sword dance in Skardu" width="3840" height="2160" />
+          <img class="layer layer--mid" id="h3-mid" src="assets/layers/h3-mid-1920.webp" srcset="assets/layers/h3-mid-1920.webp 1920w, assets/layers/h3-mid-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="" width="3840" height="2160" />
+          <img class="layer layer--near" id="h3-near" src="assets/layers/h3-near-1920.webp" srcset="assets/layers/h3-near-1920.webp 1920w, assets/layers/h3-near-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="" width="3840" height="2160" />
+        </div>
+        <div class="beat beat--left" id="beat-3">
+          <h2 class="beat__title">Balti music and craft</h2>
+          <p class="beat__copy">Sword dances, carved cedar, butter tea.</p>
+          <div class="beat__actions">
+            <button type="button" class="btn btn--solid" data-open-dialog="culture-dialog">See the culture</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 4: POPULAR SPORTS - FREESTYLE MOUNTAIN POLO & SARFARANGA RALLY -->
+      <section class="scene" id="scene-4" data-scene="4" aria-label="Popular Sports in Skardu">
+        <div class="layer-frame">
+          <img class="layer layer--scene" id="h4-scene" src="assets/layers/h4-scene-1920.webp" srcset="assets/layers/h4-scene-1920.webp 1920w, assets/layers/h4-scene-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="Balti riders in woollen caps playing traditional freestyle mountain polo in Skardu" width="3840" height="2160" />
+          <img class="layer layer--mid" id="h4-mid" src="assets/layers/h4-mid-1920.webp" srcset="assets/layers/h4-mid-1920.webp 1920w, assets/layers/h4-mid-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="" width="3840" height="2160" />
+          <img class="layer layer--near" id="h4-near" src="assets/layers/s4-near-1920.webp" srcset="assets/layers/s4-near-1920.webp 1920w, assets/layers/s4-near-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="" width="3840" height="2160" />
+        </div>
+        <div class="beat beat--right" id="beat-4">
+          <h2 class="beat__title">Mountain polo</h2>
+          <p class="beat__copy">Six riders a side. Almost no rules.</p>
+          <div class="beat__actions">
+            <button type="button" class="btn btn--solid" data-open-dialog="sports-dialog">See the sports</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" id="scene-7" data-scene="7" aria-label="The cold desert">
+        <div class="layer-frame">
+          <img class="layer layer--scene" id="dunes-scene" src="assets/layers/dunes-scene-1920.webp" srcset="assets/layers/dunes-scene-1920.webp 1920w, assets/layers/dunes-scene-2720.webp 2720w" sizes="max(114vw, 203vh)" alt="Sand dunes and a small blue pool below snow peaks at sunset" width="2720" height="1530" />
+          <img class="layer layer--near" id="dunes-near" src="assets/layers/dunes-near-1920.webp" srcset="assets/layers/dunes-near-1920.webp 1920w, assets/layers/dunes-near-2720.webp 2720w" sizes="max(114vw, 203vh)" alt="" width="2720" height="1530" />
+        </div>
+        <div class="beat beat--left" id="beat-7">
+          <h2 class="beat__title">The cold desert</h2>
+          <p class="beat__copy">Sand dunes beneath the snow.</p>
+        </div>
+      </section>
+
+      <section class="scene" id="scene-8" data-scene="8" aria-label="Deosai plains">
+        <div class="layer-frame">
+          <img class="layer layer--scene" id="deosai-scene" src="assets/layers/deosai-scene-1920.webp" srcset="assets/layers/deosai-scene-1920.webp 1920w, assets/layers/deosai-scene-2720.webp 2720w" sizes="max(114vw, 203vh)" alt="Wildflowers on the Deosai plains at sunset" width="2720" height="1530" />
+          <img class="layer layer--near" id="deosai-near" src="assets/layers/deosai-near-1920.webp" srcset="assets/layers/deosai-near-1920.webp 1920w, assets/layers/deosai-near-2720.webp 2720w" sizes="max(114vw, 203vh)" alt="" width="2720" height="1530" />
+        </div>
+        <div class="beat beat--center-top" id="beat-8">
+          <h2 class="beat__title">Deosai</h2>
+          <p class="beat__copy">Wildflowers at 4,100 meters.</p>
+        </div>
+      </section>
+
+      <section class="scene" id="scene-9" data-scene="9" aria-label="Kachura lake">
+        <div class="layer-frame">
+          <img class="layer layer--scene" id="lake-scene" src="assets/layers/lake-scene-1920.webp" srcset="assets/layers/lake-scene-1920.webp 1920w, assets/layers/lake-scene-2720.webp 2720w" sizes="max(114vw, 203vh)" alt="Red-roofed cottages beside a turquoise mountain lake at dusk" width="2720" height="1530" />
+          <img class="layer layer--near" id="lake-near" src="assets/layers/lake-near-1920.webp" srcset="assets/layers/lake-near-1920.webp 1920w, assets/layers/lake-near-2720.webp 2720w" sizes="max(114vw, 203vh)" alt="" width="2720" height="1530" />
+        </div>
+        <div class="beat beat--left" id="beat-9">
+          <h2 class="beat__title">Kachura Lake</h2>
+          <p class="beat__copy">Turquoise water, pine shade.</p>
+        </div>
+      </section>
+
+      <!-- SCENE 5: INDEPENDENCE DAY - AUGUST 14, 1948 & NOVEMBER 1 -->
+      <section class="scene" id="scene-5" data-scene="5" aria-label="Skardu Independence Day and Liberation">
+        <div class="layer-frame">
+          <img class="layer layer--scene" id="h5-scene" src="assets/layers/h5-scene-1920.webp" srcset="assets/layers/h5-scene-1920.webp 1920w, assets/layers/h5-scene-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="Pakistan flag flying above Skardu valley beside a torch-lit martyrs memorial at twilight" width="3840" height="2160" />
+          <img class="layer layer--mid" id="h5-mid" src="assets/layers/h5-mid-1920.webp" srcset="assets/layers/h5-mid-1920.webp 1920w, assets/layers/h5-mid-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="" width="3840" height="2160" />
+          <img class="layer layer--near" id="h5-near" src="assets/layers/s3-near-1920.webp" srcset="assets/layers/s3-near-1920.webp 1920w, assets/layers/s3-near-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="" width="3840" height="2160" />
+        </div>
+        <div class="beat beat--left" id="beat-5">
+          <h2 class="beat__title">August 14, 1948</h2>
+          <p class="beat__copy">The day Skardu was freed.</p>
+          <div class="beat__actions">
+            <button type="button" class="btn btn--solid" data-open-dialog="independence-dialog">See the timeline</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 6: CLOSING FINALE - STARLIGHT OVER SKARDU -->
+      <section class="scene" id="scene-6" data-scene="6" aria-label="Skardu Starlight Finale">
+        <div class="layer-frame">
+          <img class="layer layer--scene" id="s6-scene" src="assets/layers/s6-scene-1920.webp" srcset="assets/layers/s6-scene-1920.webp 1920w, assets/layers/s6-scene-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="Starry night sky above the glowing town lights of Skardu" width="3840" height="2160" />
+          <img class="layer layer--mid" id="s6-mid" src="assets/layers/s6-mid-1920.webp" srcset="assets/layers/s6-mid-1920.webp 1920w, assets/layers/s6-mid-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="" width="3840" height="2160" />
+          <img class="layer layer--near" id="s6-near-left" src="assets/layers/s6-near-left-1920.webp" srcset="assets/layers/s6-near-left-1920.webp 1920w, assets/layers/s6-near-left-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="" width="3840" height="2160" />
+          <img class="layer layer--near" id="s6-near-right" src="assets/layers/s6-near-right-1920.webp" srcset="assets/layers/s6-near-right-1920.webp 1920w, assets/layers/s6-near-right-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="" width="3840" height="2160" />
+        </div>
+        <div class="beat beat--finale" id="beat-6">
+          <h2 class="beat__title">Skardu by starlight</h2>
+          
+          <div class="beat__actions beat__actions--center">
+            <button type="button" class="btn btn--solid" data-open-dialog="places-dialog">Historic Places</button>
+            <button type="button" class="btn btn--ghost" data-open-dialog="culture-dialog">Culture</button>
+            <button type="button" class="btn btn--ghost" data-open-dialog="sports-dialog">Sports</button>
+            <button type="button" class="btn btn--ghost" data-open-dialog="independence-dialog">Independence</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOLID ARCHITECTURAL TRANSITION SPINE FOR S2 -> S3 WIPE -->
+      <div class="wipe-overlay" id="wipePillarWrap" aria-hidden="true">
+        <div class="layer-frame">
+          <img class="layer" id="wipe-pillar" src="assets/layers/s2-near-1920.webp" srcset="assets/layers/s2-near-1920.webp 1920w, assets/layers/s2-near-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="" width="3840" height="2160" />
+        </div>
+      </div>
+
+    </div>
+
+    <div class="scroll-track" id="scrollTrack" aria-hidden="true"></div>
   </main>
-  <a class="home" href="../index.html">All sites</a>
-  <nav class="steps" id="steps" aria-label="Scenes">
-    <button type="button" aria-label="Fort gate"></button>
-    <button type="button" aria-label="Village lane"></button>
-    <button type="button" aria-label="Timber hall"></button>
-    <button type="button" aria-label="Ice cave"></button>
-    <button type="button" aria-label="Night lake"></button>
-  </nav>
+
+  <!-- HISTORIC PLACES DIALOG -->
+  <dialog class="modal" id="places-dialog" aria-labelledby="placesDialogTitle">
+    <div class="modal__head">
+      <div>
+        <h2 class="modal__title" id="placesDialogTitle">Historic Places of Skardu &amp; Baltistan</h2>
+      </div>
+      <button type="button" class="modal__close" data-close-dialog aria-label="Close historic places">Close</button>
+    </div>
+    <img class="modal__photo" loading="lazy" src="assets/layers/h2-scene-1920.webp" alt="" width="1920" height="1080" />
+    <div class="modal__grid">
+      <article class="info-card">
+        <h3 class="info-card__title">Kharpocho Fort (King of Forts)</h3>
+        <p class="info-card__meta">Late 16th Century - Skardu Cliff</p>
+        <p class="info-card__desc">A clifftop fort above town and the Indus.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Shigar Fort (Fong-Khar)</h3>
+        <p class="info-card__meta">17th Century - Shigar Valley</p>
+        <p class="info-card__desc">The Palace on the Rock, now 400 years old.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Manthal Buddha Rock</h3>
+        <p class="info-card__meta">8th Century AD - Manthal Village</p>
+        <p class="info-card__desc">A seated Buddha carved into granite.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Chaqchan Mosque &amp; Khaplu Palace</h3>
+        <p class="info-card__meta">14th &amp; 19th Centuries - Ghanche</p>
+        <p class="info-card__desc">Old wooden mosque, grand royal palace.</p>
+      </article>
+    </div>
+  </dialog>
+
+  <!-- BALTI CULTURE DIALOG -->
+  <dialog class="modal" id="culture-dialog" aria-labelledby="cultureDialogTitle">
+    <div class="modal__head">
+      <div>
+        <h2 class="modal__title" id="cultureDialogTitle">Balti Culture, Music &amp; Craft</h2>
+      </div>
+      <button type="button" class="modal__close" data-close-dialog aria-label="Close culture guide">Close</button>
+    </div>
+    <img class="modal__photo" loading="lazy" src="assets/layers/h3-scene-1920.webp" alt="" width="1920" height="1080" />
+    <div class="modal__grid">
+      <article class="info-card">
+        <h3 class="info-card__title">Ghaspa Sword Dance &amp; Folk Music</h3>
+        <p class="info-card__meta">Dhol, Damal &amp; Surnai</p>
+        <p class="info-card__desc">Sword dancers, drums and reed pipes.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Nating Caps &amp; Hand-Loomed Patti</h3>
+        <p class="info-card__meta">Balti Dress &amp; Textiles</p>
+        <p class="info-card__desc">Rolled wool caps and hand-spun coats.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Balti Kitchen &amp; Apricot Orchards</h3>
+        <p class="info-card__meta">Paiyu Cha, Mamtu &amp; Marzan</p>
+        <p class="info-card__desc">Butter tea, dumplings and sun-dried apricots.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">The Balti Language</h3>
+        <p class="info-card__meta">Archaic Tibetic Heritage</p>
+        <p class="info-card__desc">An old Tibetan tongue, still spoken here.</p>
+      </article>
+    </div>
+  </dialog>
+
+  <!-- SPORTS & FESTIVALS DIALOG -->
+  <dialog class="modal" id="sports-dialog" aria-labelledby="sportsDialogTitle">
+    <div class="modal__head">
+      <div>
+        <h2 class="modal__title" id="sportsDialogTitle">Popular Sports &amp; High-Altitude Events</h2>
+      </div>
+      <button type="button" class="modal__close" data-close-dialog aria-label="Close sports guide">Close</button>
+    </div>
+    <img class="modal__photo" loading="lazy" src="assets/layers/h4-scene-1920.webp" alt="" width="1920" height="1080" />
+    <div class="modal__grid">
+      <article class="info-card">
+        <h3 class="info-card__title">Freestyle Mountain Polo</h3>
+        <p class="info-card__meta">The Game of Kings</p>
+        <p class="info-card__desc">Fast ponies, live drums, almost no rules.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Sarfaranga Cold Desert Rally</h3>
+        <p class="info-card__meta">2,226 Meters - Shigar &amp; Skardu</p>
+        <p class="info-card__desc">4x4s racing over high sand dunes.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Karakoram Mountaineering</h3>
+        <p class="info-card__meta">Gateway to K2 &amp; Eight-Thousanders</p>
+        <p class="info-card__desc">The last town before K2.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Winter Ice Hockey &amp; Archery</h3>
+        <p class="info-card__meta">Frozen Lakes &amp; Village Grounds</p>
+        <p class="info-card__desc">Village games on frozen ponds.</p>
+      </article>
+    </div>
+  </dialog>
+
+  <!-- INDEPENDENCE DAY & LIBERATION DIALOG -->
+  <dialog class="modal" id="independence-dialog" aria-labelledby="independenceDialogTitle">
+    <div class="modal__head">
+      <div>
+        <h2 class="modal__title" id="independenceDialogTitle">Independence Day &amp; Baltistan Liberation</h2>
+      </div>
+      <button type="button" class="modal__close" data-close-dialog aria-label="Close independence timeline">Close</button>
+    </div>
+    <img class="modal__photo" loading="lazy" src="assets/layers/h5-scene-1920.webp" alt="" width="1920" height="1080" />
+    <div class="modal__grid">
+      <article class="info-card">
+        <h3 class="info-card__title">November 1, 1947</h3>
+        <p class="info-card__meta">Gilgit-Baltistan Independence Day</p>
+        <p class="info-card__desc">Gilgit rises up and joins Pakistan.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">February to August 1948</h3>
+        <p class="info-card__meta">The Siege of Skardu</p>
+        <p class="info-card__desc">Six months of mountain siege.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">August 14, 1948</h3>
+        <p class="info-card__meta">Liberation of Skardu &amp; Baltistan</p>
+        <p class="info-card__desc">The garrison at Skardu Fort surrenders.</p>
+      </article>
+      <article class="info-card">
+        <h3 class="info-card__title">Yadgar-e-Shuhada Commemorations</h3>
+        <p class="info-card__meta">Parades, Wreaths &amp; Polo Festivals</p>
+        <p class="info-card__desc">Wreaths, torches and polo, every year.</p>
+      </article>
+    </div>
+  </dialog>
+
   <script src="app.js"></script>
 </body>
 </html>

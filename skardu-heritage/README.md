@@ -1,5 +1,5 @@
-# Skardu
+# Skardu Heritage
 
-One unbroken walk in pictures. Scroll and each doorway opens on the next scene: fort gate, lantern lane, timber hall, ice cave, night lake. Scroll back to walk out again.
+A scroll journey through Skardu, Gilgit-Baltistan, in nine layered scenes: the valley at twilight, Kharpocho Fort, Balti music, mountain polo, the cold desert, the Deosai plains, Kachura Lake, the liberation of 1948, and the valley under stars.
 
-Run `npm start` in the parent folder, then open `/skardu-heritage/`.
+Run `npm start`, then open `http://localhost:5173/`. No build step.
