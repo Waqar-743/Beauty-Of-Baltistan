@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Line to K2</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="A hand-drawn scroll story about reaching K2 in Gilgit-Baltistan, Pakistan. A red pencil line draws the jeep road from Skardu, the Baltoro Glacier trek and the Abruzzi Spur climb to 8,611 metres. Animated pen-and-crayon sketch, illustrated map, parallax website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a climber talking you through their sketchbook
+   IDEA: one red pencil line that never lifts, from Skardu to the summit
+   PICTURE: pen, crayon and pencil drawings on one canvas, drawn by scrolling
+   COLOUR: white paper, fountain-pen indigo, blue crayon, red pencil, apricot; ends as chalk on blue paper
+   TYPE: Nanum Pen Script for lettering, Kalam for reading */
+:root{color-scheme:light;--paper:#fcfcfa;--ink:#222a52;--red:#d92f2a;--night:#1b2b6e;--hand:"Nanum Pen Script","Segoe Print",cursive}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font:400 17px/1.55 Kalam,"Segoe Print",cursive;overflow-x:clip}
+#art{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+h1,h2,h3{font-family:var(--hand);font-weight:400;margin:0;line-height:.9;text-wrap:balance}
+p{margin:0}
+.scene{position:relative}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#hero{height:190vh}#giants{height:300vh}#road{height:720vh}#climb{height:760vh}
+.pad{position:absolute;left:max(6vw,20px)}
+#hero .pad{top:11vh;max-width:min(560px,86vw)}
+h1{font-size:clamp(84px,13vw,196px);line-height:.74;margin-left:-.03em}
+#hero p{margin-top:26px;max-width:21em;font-size:19px}
+#giants .pad{top:10vh;right:max(6vw,20px)}
+h2{font-size:clamp(40px,5.4vw,78px)}
+#giants h2{max-width:15em}
+.top{position:fixed;top:0;right:0;z-index:5;padding:10px max(3vw,12px);display:flex;gap:4px;color:var(--ui,var(--ink))}
+.top a{font:400 25px/1 var(--hand);color:inherit;text-decoration:none;padding:11px 10px}
+.top a:hover,.top a[aria-current]{text-decoration:underline wavy var(--red) 2px;text-underline-offset:7px}
+a:focus-visible,button:focus-visible{outline:3px dashed var(--red);outline-offset:3px;border-radius:8px}
+.notes{list-style:none;margin:0;padding:0}
+.notes li{position:absolute;left:max(6vw,20px);bottom:13vh;width:min(390px,86vw);opacity:0;transform:rotate(-1.2deg) translateY(10px);transition:opacity .35s,transform .35s;background:var(--card,var(--paper));padding:22px 26px 20px;border:2.5px solid currentColor;border-radius:255px 18px 225px 20px/18px 225px 20px 255px}
+.notes li:nth-child(even){border-radius:20px 225px 18px 255px/255px 20px 225px 18px}
+.notes li.on{opacity:1;transform:rotate(-1.2deg)}
+.notes h3{font-size:50px}
+.notes b{display:block;font:400 32px/1 var(--hand);color:var(--mark,var(--red));margin:5px 0 8px}
+.intro{top:11vh;max-width:min(600px,88vw);transition:opacity .4s}
+.intro.off{opacity:0}
+.intro p{margin-top:14px;max-width:28em}
+#alt{position:fixed;right:max(4vw,18px);bottom:3.5vh;z-index:4;font:400 clamp(58px,8vw,118px)/.8 var(--hand);text-align:right;color:var(--ui,var(--ink));opacity:0;transition:opacity .4s;pointer-events:none;font-variant-numeric:tabular-nums;-webkit-text-stroke:12px var(--halo,var(--paper));paint-order:stroke;stroke-linejoin:round}
+#alt.on{opacity:1}
+#alt small{-webkit-text-stroke-width:6px;display:block;font:400 17px/1.5 Kalam,cursive}
+#end{background:var(--night);color:#f3f5ff;padding:9vh max(6vw,20px) 60px;z-index:2}
+.wrap{max-width:1080px;margin:auto}
+#end h2{max-width:11em}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:26px 64px;margin:52px 0}
+.facts h3{font-size:46px;margin-bottom:8px}
+button{font:400 36px/1 var(--hand);color:var(--night);background:#fff;border:0;padding:16px 34px 18px;cursor:pointer;border-radius:255px 18px 225px 20px/18px 225px 20px 255px}
+button:hover{background:#ffe3a8}
+footer{font-size:15px;margin-top:64px;max-width:62ch;opacity:.85}
+@media(max-width:700px){
+ body{font-size:16px}
+ #hero .pad{top:12vh}#hero p{margin-top:18px;font-size:17px}
+ .top{left:0;justify-content:center}
+ .notes li{bottom:15vh;padding:15px 20px 14px}.notes h3{font-size:40px}.notes b{font-size:27px;margin:2px 0 4px}
+ .facts{grid-template-columns:1fr}
+ #alt{font-size:62px;bottom:2vh}#alt small{display:inline;margin-right:10px}
+}
+@media(prefers-reduced-motion:reduce){.notes li,.intro,#alt{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="art" aria-hidden="true"></canvas>
+<nav class="top" aria-label="Chapters"><a href="../index.html">All sites</a><a href="#giants">Peaks</a><a href="#road">Road</a><a href="#climb">Climb</a></nav>
+<div id="alt" aria-hidden="true"><small>You are at</small><span>2,230 m</span></div>
+<main>
+<section class="scene" id="hero"><div class="pin"><div class="pad">
+<h1>The line<br>to K2</h1>
+<p>Follow one red pencil line from a town in Gilgit-Baltistan to the second highest point on Earth.</p>
+</div></div></section>
+
+<section class="scene" id="giants"><div class="pin"><div class="pad">
+<h2>Pakistan has five peaks over 8,000 metres. All five are in Gilgit-Baltistan.</h2>
+</div></div></section>
+
+<section class="scene" id="road"><div class="pin">
+<div class="pad intro"><h2>First, get to the mountain</h2><p>A day by jeep, then about a week on foot, most of it on glacier ice.</p></div>
+<ol class="notes" id="roadNotes"></ol></div></section>
+
+<section class="scene" id="climb"><div class="pin">
+<div class="pad intro"><h2>Now, climb it</h2><p>The usual way up is the Abruzzi Spur, the ridge on the right. It rises almost 3,500 metres from base camp.</p></div>
+<ol class="notes" id="climbNotes"></ol></div></section>
+
+<section id="end" class="scene"><div class="wrap">
+<h2>The line ends here. There is nowhere higher in Pakistan.</h2>
+<div class="facts">
+<div><h3>31 July 1954</h3><p>Achille Compagnoni and Lino Lacedelli, of an Italian expedition, become the first people to stand on the summit. They come up the Abruzzi Spur.</p></div>
+<div><h3>16 January 2021</h3><p>Ten Nepali climbers make the first winter ascent. They wait just below the top, then walk the last steps together.</p></div>
+</div>
+<button id="down" type="button">Walk back down</button>
+<footer>Heights of camps are approximate, because guidebooks disagree by up to a few hundred metres. The map is a sketch, so please don't navigate with it.</footer>
+</div></section>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),cv=$('#art'),ctx=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,span=(p,a,b)=>clamp((p-a)/(b-a)),ss=t=>t*t*(3-2*t);
+const rngOf=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const J=[];{const r=rngOf(5);for(let i=0;i<512;i++)J.push(r()*2-1)}
+const PAPER=[252,252,250],NIGHT=[27,43,110],INK=[34,42,82],CHALK=[243,245,255];
+const mix=(a,b,t)=>`rgb(${a.map((v,i)=>Math.round(lerp(v,b[i],t)))})`;
+let W=0,H=0,D=1,boil=0,born=0,col={};
+const MID=[52,90,180],bgOf=k=>k<.5?mix(PAPER,MID,k*2):mix(MID,NIGHT,k*2-1),inkOf=k=>mix(INK,CHALK,span(k,.36,.375));
+function palette(k){col={paper:bgOf(k),ink:inkOf(k),blue:k>.365?'#8fb0ff':'#3f78d6',red:k>.365?'#ff5a4d':'#d92f2a',gold:k>.365?'#ffd27a':'#eda43a',green:'#6f9a4c',brown:'#b0763c'}}
+palette(0);
+
+/* ---------- pencil kit ---------- */
+const resample=(pts,n)=>{const o=[];for(let i=0;i<pts.length-1;i++)for(let j=0;j<n;j++)o.push([lerp(pts[i][0],pts[i+1][0],j/n),lerp(pts[i][1],pts[i+1][1],j/n)]);o.push(pts[pts.length-1]);return o};
+const crag=(pts,amp,n,r)=>resample(pts,n).map((q,i,a)=>i&&i<a.length-1?[q[0]+(r()*2-1)*amp,q[1]+(r()*2-1)*amp*.35]:q);
+const spline=(p,n)=>{const o=[];for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],d=p[i+2]||c;for(let j=0;j<n;j++){const t=j/n,t2=t*t,t3=t2*t;o.push([0,1].map(k=>.5*(2*b[k]+(c[k]-a[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t2+(3*b[k]-a[k]-3*c[k]+d[k])*t3)))}}o.push(p[p.length-1]);return o};
+const xAt=(l,y)=>{if(y<=l[0][1])return l[0][0];for(let i=1;i<l.length;i++)if(l[i][1]>=y){const a=l[i-1],b=l[i];return lerp(a[0],b[0],(y-a[1])/((b[1]-a[1])||1))}return l[l.length-1][0]};
+const S=(pts,c,w,a,t0,t1)=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const q of pts){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}return{pts,c,w,a,t0,t1,bb:[x0,y0,x1,y1]}};
+/* draw a list of strokes: p = how much of the drawing is on the page */
+function paint(list,p,s,ox,oy,ws=1,wob=.7){
+ ctx.lineCap=ctx.lineJoin='round';let key='';
+ const flush=()=>{if(key)ctx.stroke();key=''};
+ for(let n=0;n<list.length;n++){const k=list[n];
+  const f=k.t1>k.t0?(p-k.t0)/(k.t1-k.t0):p>=k.t0?1:0;if(f<=0)continue;
+  const b=k.bb;if(b[2]*s+ox<-20||b[0]*s+ox>W+20||b[3]*s+oy<-20||b[1]*s+oy>H+20)continue;
+  if(k.fill){flush();ctx.globalAlpha=Math.min(1,f*4)*k.a;ctx.fillStyle=col[k.fill];ctx.beginPath();for(const q of k.pts)ctx.lineTo(q[0]*s+ox,q[1]*s+oy);ctx.fill();continue}
+  const nk=k.c+k.w+k.a;if(nk!==key){flush();key=nk;ctx.strokeStyle=col[k.c]||k.c;ctx.lineWidth=k.w*ws;ctx.globalAlpha=k.a;ctx.beginPath()}
+  const m=k.pts.length-1,e=Math.min(1,f)*m;
+  for(let i=0;i<=m;i++){let q=k.pts[i];if(i>e){const pr=k.pts[i-1],t=e-(i-1);if(t<=0)break;q=[lerp(pr[0],q[0],t),lerp(pr[1],q[1],t)]}
+   const h=n*7+i*3+boil*37,x=q[0]*s+ox+J[h&511]*wob,y=q[1]*s+oy+J[h+91&511]*wob;i?ctx.lineTo(x,y):ctx.moveTo(x,y);if(i>e)break}
+ }
+ flush();ctx.globalAlpha=1;
+}
+/* a pen-and-ink mountain: lit from the left, hatched on the right of every rib */
+function peak({left,right,ribs=[],seed=1,step=6,amp=4,hatch=1,max=70,crayon=1}){
+ const r=rngOf(seed),down=l=>l.map(q=>[...q]).sort((a,b)=>a[1]-b[1]);
+ const L=down(crag(left,amp,6,r)),R=down(crag(right,amp,6,r)),B=ribs.map(b=>down(crag(b,amp*1.3,6,r)));
+ const all=[L,...B,R],out=[],top=L[0][1],bot=Math.max(L[L.length-1][1],R[R.length-1][1]);
+ const f=S([...L].reverse().concat(R),'',0,1,0,.02);f.fill='paper';out.push(f);
+ const tY=y=>.3+.62*(y-top)/(bot-top);
+ const wide=[],thin=[];
+ all.forEach((ln,k)=>{
+  const y1=ln[ln.length-1][1];
+  for(let y=ln[0][1]+3;y<y1;y+=step*(.6+r()*.8)){
+   const x=xAt(ln,y),n=Math.sin(y*.045+k*2.1)+Math.sin(y*.017+k);
+   if(k<all.length-1){let nx=1e9;for(const o of all)if(o!==ln&&y>=o[0][1]&&y<=o[o.length-1][1]+40){const v=xAt(o,y);if(v>x+3&&v<nx)nx=v}
+    const gap=nx-x;if(gap<5||gap>9e8)continue;
+    const prob=(k===0?.4:.88)*hatch;
+    if(r()<prob){const len=Math.min(gap*(.35+r()*.55),max*(.5+r()*.6))*(1+n*.18),a=.42+r()*.2,x2=x+len*a*1.2,y2=Math.min(bot,y+len*1.05);
+     thin.push(S([[x+r()*3,y],[lerp(x,x2,.5)+r()*3-1.5,lerp(y,y2,.5)+2],[x2,y2]],'ink',n>.4?1.5:.9,n>.4?.85:.6,tY(y),tY(y)+.08));
+     if(crayon&&r()<.5)wide.push(S([[x+4,y],[x2+gap*.18,y2+6]],'blue',7,.17,tY(y)-.12,tY(y)))}}
+   if(k>0&&k<all.length-1&&r()<.13*hatch){const len=8+r()*24;thin.push(S([[x-2,y],[x-2-len*.6,y+len]],'ink',.9,.5,tY(y),tY(y)+.06))}
+   if(r()<.12*hatch){const len=10+r()*26,bx=x+8+r()*40;if(bx+len<xAt(R,y)&&k<all.length-1)thin.push(S([[bx,y],[bx+len*.4,y+3],[bx+len*.6,y+1],[bx+len,y+6]],'ink',1.5,.75,tY(y),tY(y)+.05))}
+  }});
+ out.push(...wide,S(L,'ink',2.6,1,.02,.3),S(R,'ink',2.6,1,.02,.32));
+ B.forEach((b,i)=>out.push(S(b,'ink',1.5,.9,.18+i*.02,.5)));
+ return out.concat(thin);
+}
+/* a long ridge running across the page */
+function range({y,h,x0,x1,n,seed,c='blue',hatch=1}){
+ const r=rngOf(seed),base=[];for(let i=0;i<=n;i++)base.push([lerp(x0,x1,i/n),y-(i%2?h*(.45+r()*.55):h*r()*.25)]);
+ const sky=crag(base,h*.06,7,r),out=[],f=S([...sky,[x1,y+900],[x0,y+900]],'',0,1,0,.02);f.fill='paper';out.push(f);
+ const t=x=>(x-x0)/(x1-x0);
+ for(let i=1;i<sky.length;i++){const[a,b]=[sky[i-1],sky[i]],d=b[1]-a[1];
+  const m=d>0?5:1;for(let j=0;j<m;j++){if(r()>hatch)continue;const u=r(),x=lerp(a[0],b[0],u),yy=lerp(a[1],b[1],u),len=h*(.15+r()*.5);
+   if(r()<.5)out.push(S([[x,yy+4],[x+len*.3,yy+len]],c,8,.2,t(x)*.6,t(x)*.6+.2));
+   out.push(S([[x,yy],[x+len*.2,yy+len*.5],[x+len*.42,yy+len]],'ink',1,.65,t(x)*.7+.1,t(x)*.7+.25))}}
+ out.push(S(sky,'ink',2.4,1,0,.75));return out;
+}
+const scribble=(x0,y0,x1,y1,step,seed,c,w,a)=>{const r=rngOf(seed),o=[],n=Math.round((x1-x0)/step);let z=[];for(let i=0;i<n;i++){const x=lerp(x0,x1,i/n);z.push([x+r()*step,y0+r()*(y1-y0)*.35],[x-(y1-y0)*.35+r()*step,y1-r()*(y1-y0)*.3]);if(i%9===8||i===n-1){o.push(S(resample(z,3),c,w,a,(i-9)/n,i/n));z=[z[z.length-1]]}}return o};
+const spiral=(x,y,rad,turns,c,w,a)=>{const z=[];for(let i=0;i<=turns*18;i++){const k=i/(turns*18),q=i/18*6.283;z.push([x+Math.cos(q)*rad*k,y+Math.sin(q)*rad*k])}return S(z,c,w,a,0,.5)};
+const cloud=(x,y,s,seed)=>{const r=rngOf(seed),o=[[x-s,y]];const n=6;for(let i=0;i<n;i++){const cx=x-s+(i+.5)*2*s/n,rr=s/n*(1+r()*.5);for(let a=0;a<=10;a++)o.push([cx-Math.cos(a/10*3.14)*rr,y-Math.sin(a/10*3.14)*rr*1.3*(1-Math.abs(i-2.5)/6)])}o.push([x+s,y]);return o};
+function text(t,x,y,size,c='ink',al='left',halo=true){ctx.font=`400 ${size}px "Nanum Pen Script","Segoe Print",cursive`;ctx.textAlign=al;if(halo){ctx.lineJoin='round';ctx.lineWidth=size*.22;ctx.strokeStyle=col.paper;ctx.strokeText(t,x,y)}ctx.fillStyle=col[c]||c;ctx.fillText(t,x,y)}
+function pen(lines,x,y,s,c='ink',w=2){ctx.strokeStyle=col[c];ctx.lineWidth=w;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();let n=0;for(const l of lines)l.forEach((q,i)=>{const h=n++*5+boil*37,X=x+q[0]*s+J[h&511]*.6,Y=y+q[1]*s+J[h+50&511]*.6;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.stroke()}
+function blob(pts,x,y,s,c){ctx.fillStyle=col[c]||c;ctx.beginPath();for(const q of pts)ctx.lineTo(x+q[0]*s,y+q[1]*s);ctx.fill()}
+const ring=(x,y,r)=>{const o=[];for(let i=0;i<=10;i++)o.push([x+Math.cos(i*.66)*r,y+Math.sin(i*.66)*r]);return o};
+function hiker(x,y,s,step,c='ink'){const a=Math.sin(step)*4,pack=[[-5,-19],[-2,-20],[-1,-11],[-5,-11]];blob(pack,x,y,s,'gold');blob(ring(1,-24,3.4),x,y,s,'paper');pen([ring(1,-24,3.4),[...pack,pack[0]],[[0,-20],[0,-9],[a,0]],[[0,-9],[-a,0]],[[0,-17],[6,-13]],[[8,-18],[6+a*.5,0]]],x,y,s,c,2)}
+function tent(x,y,s,c='gold'){blob([[-13,0],[-1,-17],[13,0]],x,y,s,c);pen([[[-14,0],[-1,-18],[14,0],[-14,0]],[[-1,-18],[-4,0]],[[-1,-18],[4,0]]],x,y,s,'ink',2)}
+function jeep(x,y,s,step){const body=[[-18,-4],[-18,-13],[-8,-14],[-6,-21],[7,-21],[10,-14],[18,-12],[18,-4]],b=Math.sin(step)*.8;blob(body,x,y+b,s,'green');pen([[...body,body[0]],[[-5,-14],[8,-14]],[[1,-21],[1,-5]],[[-8,-23],[9,-23]]],x,y+b,s,'ink',2);for(const wx of[-10,10]){blob(ring(wx,-2,4.5),x,y,s,'paper');pen([ring(wx,-2,4.5),ring(wx,-2,1.4)],x,y,s,'ink',2)}}
+function redLine(pts,f,lw=4){/* screen-space red pencil */if(f<=0)return;ctx.strokeStyle=col.red;ctx.lineCap=ctx.lineJoin='round';const m=pts.length-1,e=clamp(f)*m;for(const[o,al,w]of[[0,1,lw],[1.6,.4,lw*.55]]){ctx.globalAlpha=al;ctx.lineWidth=w;ctx.beginPath();for(let i=0;i<=m;i++){let q=pts[i];if(i>e){const a=pts[i-1],t=e-i+1;if(t<=0)break;q=[lerp(a[0],q[0],t),lerp(a[1],q[1],t)]}const h=i*5+boil*37;ctx.lineTo(q[0]+o+J[h&511]*.7,q[1]+o+J[h+77&511]*.7);if(i>e)break}ctx.stroke()}ctx.globalAlpha=1}
+const even=(pts,n)=>{/* equal spacing along a path */const d=[0];for(let i=1;i<pts.length;i++)d.push(d[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));const o=[];let k=1;for(let j=0;j<=n;j++){const t=d[d.length-1]*j/n;while(k<d.length-1&&d[k]<t)k++;const u=(t-d[k-1])/((d[k]-d[k-1])||1);o.push([lerp(pts[k-1][0],pts[k][0],u),lerp(pts[k-1][1],pts[k][1],u)])}return o};
+const at=(pts,f)=>{const e=clamp(f)*(pts.length-1),i=Math.min(pts.length-2,Math.floor(e));return[lerp(pts[i][0],pts[i+1][0],e-i),lerp(pts[i][1],pts[i+1][1],e-i)]};
+const nearest=(pts,q)=>{let b=0,bd=1e9;pts.forEach((p,i)=>{const d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d<bd){bd=d;b=i}});return b/(pts.length-1)};
+
+/* ---------- K2 itself (1000 units wide; y 60 = 8,611 m, y 760 = 5,150 m) ---------- */
+const K2L=[[500,60],[478,92],[452,150],[424,205],[398,262],[360,318],[338,380],[290,450],[262,520],[205,600],[150,670],[20,790]];
+const K2R=[[500,60],[522,92],[552,118],[582,160],[612,190],[652,208],[676,262],[704,330],[738,400],[765,470],[806,540],[856,620],[910,690],[1030,790]];
+const K2B=[[[424,205],[440,300],[412,390],[428,480],[388,580],[370,690],[330,785]],[[360,318],[352,420],[318,520],[296,620],[240,785]],[[500,60],[494,140],[512,220],[490,310],[508,400],[472,500],[494,600],[452,700],[470,785]],[[582,160],[566,240],[588,330],[562,420],[580,520],[550,620],[574,700],[560,785]],[[652,208],[660,325],[690,446],[716,578],[696,680],[640,785]],[[704,330],[742,450],[778,560],[800,660],[780,785]],[[512,220],[540,300],[534,400],[524,500],[520,600]]];
+const k2foot=range({y:815,h:46,x0:-900,x1:1900,n:34,seed:52}),k2=peak({left:K2L,right:K2R,ribs:K2B,seed:11,step:5.5,amp:4.5,max:74});
+const climbPath=even(spline([[545,768],[610,730],[672,690],[706,640],[716,578],[702,510],[690,446],[668,385],[664,325],[648,262],[624,200],[590,170],[560,143],[542,118],[522,90],[500,60]],12),220);
+const altK2=y=>Math.round(8611-(y-60)/700*3461);
+const climbStops=[
+ {q:[545,768],n:'Base camp',m:5150,t:'Tents on a strip of rubble beside the glacier. Teams wait here for weeks, watching for a few calm days.'},
+ {q:[716,578],n:'Camp 1',m:6050,t:'A small rocky ledge. Everything above can fall on it, so nobody stays long.'},
+ {q:[690,446],n:'Camp 2',m:6700,t:'Just below it is House’s Chimney, a 30 metre crack in a wall of rock. Bill House climbed it first, in 1938.'},
+ {q:[664,325],n:'Camp 3',m:7300,t:'Steep ice and loose rock lead here. The wind is often what decides who carries on.'},
+ {q:[624,200],n:'Camp 4',m:7950,t:'The Shoulder, the last place flat enough for a tent. A little higher, the body can no longer recover.'},
+ {q:[560,143],n:'The Bottleneck',m:8200,t:'A narrow gully under a wall of hanging ice. There is no way around it, so climbers go quickly.'},
+ {q:[500,60],n:'The summit',m:8611,t:'Snow, sky, and China on the other side.'}];
+climbStops.forEach(s=>s.f=nearest(climbPath,s.q));climbStops[0].f=0;climbStops[6].f=1;
+
+/* ---------- hero ---------- */
+const hero={sky:scribble(-250,-40,1500,520,17,3,'blue',11,.24),sun:[spiral(850,165,74,6,'gold',7,.75)],
+ back:range({y:690,h:170,x0:-900,x1:1900,n:22,seed:8}),mid:range({y:790,h:120,x0:-900,x1:1900,n:18,seed:21}),near:range({y:880,h:90,x0:-900,x1:1900,n:13,seed:34,c:'gold',hatch:.75})};
+let mx=0,my=0;
+function drawHero(p,t){
+ const wide=W>700,s=wide?Math.max(H/900,W/1700):H/1400,cx=wide?W*.62:W*.5;
+ const lay=(list,tt,depth,w=1)=>{const z=s*(1+p*depth);paint(list,tt,z,cx-500*z-mx*depth*26,H-900*s-p*depth*H*.6-my*depth*12,w)};
+ const T=(a,b)=>still?1:span(t,a,b);
+ lay(hero.sky,T(.3,2.2),.05);lay(hero.sun,T(.2,1.4),.04);
+ lay(k2,T(0,3.1),.07,1.15);lay(hero.back,T(1,2.6),.35);lay(hero.mid,T(1.3,2.9),.6);lay(hero.near,T(1.6,3.2),1);
+ const q=T(2.6,3.2);if(q>0){const z=s*(1+p),ox=cx-500*z-mx*26,oy=H-900*s-p*H*.6-my*12,sky=hero.near[hero.near.length-1].pts.map(k=>[k[0]*z+ox,k[1]*z+oy]);
+  const yAt=x=>{for(let i=1;i<sky.length;i++)if(sky[i][0]>=x){const a=sky[i-1],b=sky[i];return lerp(a[1],b[1],(x-a[0])/(b[0]-a[0]))}return H};
+  const u=wide?1.5:1.05,gap=56*u,head=W*(wide?.3:.2)+gap*3+p*W*.5,walk=scrollY*.03,line=[];for(let x=-20;x<=head;x+=14)line.push([x,yAt(x)]);
+  redLine(line,q,5);ctx.globalAlpha=q;
+  for(const[x,c,k]of[[.82,'gold',1.2],[.88,'red',1]])tent(W*x+p*W*.3,yAt(W*x+p*W*.3)+4,k*u,c);
+  for(let i=0;i<4;i++){const x=head-i*gap;hiker(x,yAt(x),u,walk+i*1.4)}ctx.globalAlpha=1}
+}
+
+/* ---------- five giants ---------- */
+const G=[['Nanga Parbat',8126,1.25],['Gasherbrum II',8035,.8],['K2',8611,1],['Broad Peak',8051,1.1],['Gasherbrum I',8080,.9]].map(([n,m,w],i)=>{
+ const h=400,r=rngOf(90+i),hw=132*w,sh=i===3?[[0,0],[-14,16],[-44,22]]:[[0,0]];
+ const L=[...sh,[-hw*.4,h*.28],[-hw*.55,h*.42],[-hw*.9,h*.75],[-hw*1.2,h]],R=[[0,0],[hw*.22,h*.16],[hw*.34,h*.34],[hw*.62,h*.5],[hw*.8,h*.75],[hw*1.15,h]];
+ const rib=[[[0,0],[-8+r()*16,h*.2],[-14+r()*20,h*.45],[r()*20,h*.7],[-10,h]],[[-hw*.4,h*.28],[-hw*.3,h*.5],[-hw*.45,h*.8],[-hw*.5,h]],[[hw*.34,h*.34],[hw*.3,h*.55],[hw*.45,h*.8],[hw*.4,h]]];
+ return{n,m,d:i===2?null:peak({left:L,right:R,ribs:rib,seed:40+i,step:6,amp:4,max:60})}});
+const puffs=[];for(let i=0;i<16;i++)puffs.push(cloud(i*110-60,0,90+i*17%40,i+3));
+function drawGiants(p){
+ const ww=Math.max(W*.94,860),ox=W<ww?lerp(lerp(20,W-ww-20,ss(span(p,.15,.55))),(W-ww)/2,ss(span(p,.62,.8))):(W-ww)/2,base=H*.93,full=H*.52;
+ const yOf=m=>base-(m-6600)/(8611-6600)*full;
+ const eY=yOf(8849),e=span(p,.62,.75);
+ if(e>0){ctx.strokeStyle=col.ink;ctx.globalAlpha=.6;ctx.setLineDash([9,9]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,eY);ctx.lineTo(W*e,eY+2);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=e;text(W<700?'Everest, 8,849 m, in Nepal and China':'Everest reaches here: 8,849 m, in Nepal and China',W<700?16:24,eY-9,W<700?20:27);ctx.globalAlpha=1}
+ const order=W<ww?[0,1,2,3,4]:[0,4,1,3,2],tops=[];
+ G.forEach((g,i)=>tops[i]=[ox+ww*(.1+i*.2),yOf(g.m)]);
+ order.map((i,k)=>[i,k]).sort((a,b)=>(a[0]===2)-(b[0]===2)).forEach(([i,k])=>{const g=G[i],q=span(p,.02+k*.09,.2+k*.1);if(q<=0)return;const[x,y]=tops[i],s=(base-y)/400*1.03,list=g.d||k2;
+  if(g.d)paint(list,q,s,x,y);else{const z=(base-y)/680;paint(list,q,z,x-500*z,y-60*z)}
+ });
+ G.forEach((g,i)=>{const q=span(p,.1+order.indexOf(i)*.1,.18+order.indexOf(i)*.1);if(q>0){ctx.globalAlpha=q;const[x,y]=tops[i],z=W<700?25:i===2?44:34;if(i===2)text('K2  8,611 m',x,y-14,z,'red','center');else{text(g.n,x,y-z*.95,z,'ink','center');text(g.m.toLocaleString('en')+' m',x,y-14,z*.8,'ink','center')}ctx.globalAlpha=1}});
+ const cq=span(p,0,.3);ctx.fillStyle=col.paper;ctx.fillRect(0,base+4,W,H);ctx.save();ctx.translate(Math.sin(p*3)*30,0);
+ puffs.forEach((c,i)=>{const y=base+6+i%3*16,f=S(c,'',0,1,0,.01);f.fill='paper';paint([f,S(c,i%2?'blue':'ink',2,.75,0,1)],cq,1,0,y)});ctx.restore();
+ ctx.fillStyle=col.paper;ctx.fillRect(0,base+42,W,H);
+ text('drawn from 6,600 m up',W-18,H-10,22,'ink','right');
+}
+
+/* ---------- the road ---------- */
+const geo=(lo,la)=>[(lo-75.45)*1626,(35.97-la)*2000];
+const roadRaw=[[75.63,35.30],[75.68,35.34],[75.73,35.42],[75.67,35.51],[75.58,35.62],[75.52,35.715],[75.62,35.71],[75.72,35.665],[75.815,35.68],[75.87,35.685],[75.93,35.705],[76.03,35.69],[76.12,35.68],[76.2,35.715],[76.28,35.728],[76.4,35.74],[76.51,35.74],[76.515,35.78],[76.50,35.83]].map(q=>geo(...q));
+const roadPath=even(spline(roadRaw,14),320);
+const roadStops=[
+ {q:[75.63,35.30],n:'Skardu',m:2230,t:'The last real town. Jeeps are loaded with tents, lentils and rope.'},
+ {q:[75.73,35.42],n:'Shigar',m:2300,t:'Apricot orchards line the road as it follows the Shigar River north.'},
+ {q:[75.815,35.68],n:'Askole',m:3040,t:'Six or seven rough hours by jeep end at the last village. From here, everyone walks.'},
+ {q:[75.93,35.705],n:'Jhola',m:3150,t:'The first night’s camp, above a cold grey river.'},
+ {q:[76.12,35.68],n:'Paiju',m:3400,t:'The last trees on the route. The next step is onto the Baltoro Glacier.'},
+ {q:[76.28,35.728],n:'Urdukas',m:4130,t:'A grassy ledge above the ice, with the granite Trango Towers across the way.'},
+ {q:[76.51,35.74],n:'Concordia',m:4650,t:'Two great glaciers meet, and K2 comes into view, top to bottom, for the first time.'},
+ {q:[76.50,35.83],n:'K2 base camp',m:5150,t:'Trekkers turn around here. Climbers look up.'}].map(s=>({...s,q:geo(...s.q)}));
+roadStops.forEach(s=>s.f=nearest(roadPath,s.q));roadStops[0].f=0;roadStops[7].f=1;
+const map=(()=>{const r=rngOf(77),o=[],wash=(()=>{for(let i=0;i<150;i++){const f=i/150*.56,q=at(roadPath,f),l=34+r()*46,c=f<.2?'green':'gold';o.push(S([[q[0]-l+r()*30,q[1]+l*.55+r()*14],[q[0]+l*.8,q[1]-l*.5+r()*14]],c,13,c==='green'?.2:.24,0,.3))}})(),river=(pts,w,a=.35)=>{const z=spline(pts.map(q=>geo(...q)),10);for(let i=-1;i<2;i++)o.push(S(z.map(q=>[q[0]+i*w*.55+r()*3,q[1]+i*w*.45+r()*3]),'blue',w,a,0,.5))};
+ river([[76.2,35.16],[75.95,35.24],[75.75,35.29],[75.62,35.325],[75.45,35.36],[75.2,35.45]],9);
+ river([[75.62,35.325],[75.7,35.42],[75.635,35.52],[75.55,35.62],[75.495,35.7]],6);
+ river([[75.495,35.7],[75.62,35.695],[75.72,35.652],[75.83,35.668],[75.93,35.69],[76.03,35.676],[76.1,35.675]],5);
+ const ice=(pts,w)=>{const z=spline(pts.map(q=>geo(...q)),12),nm=z.map((q,i)=>{const a=z[Math.max(0,i-1)],b=z[Math.min(z.length-1,i+1)],d=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[(a[1]-b[1])/d,(b[0]-a[0])/d]});z.forEach((q,i)=>o.push(S([[q[0]-nm[i][0]*w*(.8+r()*.8),q[1]-nm[i][1]*w*(.8+r()*.8)],[q[0]+nm[i][0]*w*(.8+r()*.8)+r()*26,q[1]+nm[i][1]*w*(.8+r()*.8)]],'blue',13,.2,.05,.4)));for(let k=-3;k<=3;k++)o.push(S(z.map((q,i)=>[q[0]+nm[i][0]*k*w*.32+Math.sin(i*.6+k)*3,q[1]+nm[i][1]*k*w*.32+Math.cos(i*.5)*3]),k%3?'blue':'ink',k%3?3:1.2,k%3?.4:.55,.1,.7));z.forEach((q,i)=>{if(i%2){const u=w*(r()*1.2-.6);o.push(S([[q[0]-6,q[1]+u],[q[0]+5,q[1]+u+9]],'ink',1,.5,.4,.8))}})};
+ ice([[76.12,35.685],[76.2,35.71],[76.3,35.735],[76.4,35.745],[76.51,35.742],[76.6,35.72]],22);
+ ice([[76.515,35.742],[76.525,35.79],[76.515,35.835],[76.53,35.88]],16);
+ ice([[75.84,35.69],[75.79,35.77],[75.72,35.83]],18);
+ const named=[[76.31,35.625,1.5,'Masherbrum'],[76.19,35.79,1.35,'Trango Towers'],[76.66,35.775,1.35,'Gasherbrum'],[76.61,35.84,1.4,'Broad Peak'],[76.43,35.9,2.3,'K2'],[76.5,35.685,.95,'Mitre Peak']];
+ const spots=named.map(n=>({x:geo(n[0],n[1])[0],y:geo(n[0],n[1])[1],s:n[2],n:n[3]}));
+ let tries=0;while(spots.length<190&&tries++<6000){const x=-420+r()*2900,y=-60+r()*1750,s=.6+r()*.85;if(x<640&&y<440)continue;
+  if(roadPath.some(q=>Math.hypot(q[0]-x,(q[1]-y+18)*1.2)<74*Math.max(.8,s)))continue;if(spots.some(k=>Math.hypot(k.x-x,k.y-y)<(k.n?76:56)*(k.s+s)*.6))continue;
+  if(x<420&&y>1180)continue;spots.push({x,y,s})}
+ spots.sort((a,b)=>a.y-b.y);spots.forEach((k,i)=>{const h=62*k.s,w=46*k.s,tower=k.n==='Trango Towers';
+  const d=peak({left:tower?[[0,-h],[-w*.2,-h*.5],[-w*.7,0]]:[[0,-h],[-w*.35,-h*.55],[-w,0]],right:tower?[[0,-h],[w*.25,-h*.55],[w*.6,0]]:[[0,-h],[w*.3,-h*.6],[w*1.05,0]],ribs:[[[0,-h],[w*.06,-h*.6],[-w*.05,-h*.3],[w*.08,0]]],seed:200+i,step:4,amp:2.2,max:34});
+  const t=k.n?.15:r()*.5;for(const q of d){const m=q.pts.map(z=>[z[0]+k.x,z[1]+k.y]),n=S(m,q.c,q.c==='blue'?4:q.w*.8,q.a,t+q.t0*.4,t+q.t1*.4);if(q.fill)n.fill=q.fill;o.push(n)}});
+ /* orchards */for(let i=0;i<26;i++){const q=at(roadPath,.04+r()*.17),x=q[0]+(r()<.5?-1:1)*(26+r()*30),y=q[1]+r()*16;o.push(S(ring(x,y-12,7),'green',4,.6,.4,.8),S([[x,y-6],[x,y+4]],'ink',1.5,.8,.4,.8),S(ring(x+2,y-13,2),'gold',3,.9,.5,.8))}
+ return{o,spots}})();
+const legs=(p,stops)=>{/* ease into every stop and rest there */const n=stops.length-1,e=clamp(p)*n,i=Math.min(n-1,Math.floor(e));return lerp(stops[i].f,stops[i+1].f,ss(span(e-i,.22,.95)))};
+const altAt=(f,stops)=>{for(let i=1;i<stops.length;i++)if(f<=stops[i].f)return Math.round(lerp(stops[i-1].m,stops[i].m,(f-stops[i-1].f)/(stops[i].f-stops[i-1].f)));return stops[stops.length-1].m};
+const roadF=p=>legs(span(p,.1,.93),roadStops);
+function edge(y){ctx.strokeStyle=col.ink;ctx.lineWidth=2.5;ctx.beginPath();for(let x=-10;x<=W+20;x+=26)ctx.lineTo(x,y+J[(x|0)*3+boil*37&511]*1.4);ctx.stroke()}
+function drawRoad(p){
+ const wide=W>700,f=roadF(p),tip=at(roadPath,f);
+ const s0=wide?Math.min(W/2300,H/1640):W/1850,s1=wide?clamp(W/860,1,2):.95,z=ss(span(p,.05,.14)),s=Math.exp(lerp(Math.log(s0),Math.log(s1),z));
+ const wx=lerp(wide?980:925,tip[0],z),wy=lerp(wide?700:650,tip[1],z),cx=wide?lerp(.56,.62,z)*W:W*.5,cy=lerp(wide?.56:.6,wide?.5:.4,z)*H;
+ const ox=cx-wx*s,oy=cy-wy*s;
+ paint(map.o,span(p,-.06,.07),s,ox,oy,clamp(s,.6,1.3));
+ for(const k of map.spots)if(k.n&&s>.6)text(k.n,k.x*s+ox,(k.y+20)*s+oy,k.n==='K2'?44:26,'ink','center');
+ const scr=roadPath.map(q=>[q[0]*s+ox,q[1]*s+oy]);
+ ctx.globalAlpha=.4;ctx.setLineDash([3,10]);ctx.strokeStyle=col.red;ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();scr.forEach(q=>ctx.lineTo(...q));ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+ redLine(scr,f,wide?5:4);
+ roadStops.forEach((k,i)=>{const x=k.q[0]*s+ox,y=k.q[1]*s+oy,on=f>=k.f-.004;if(s<.6&&![0,2,6].includes(i)&&!(wide&&i===7))return;
+  blob(ring(0,0,6),x,y,1,on?'red':'paper');pen([ring(0,0,6.5)],x,y,1,'ink',2);
+  if(i>2&&i!==6&&s>.6)tent(x+26,y+6,1);
+  text(k.n,x+(i===7?-14:12),y+32,s>.6?32:24,'ink',i===7?'right':'left')});
+ const a=scr[0],v=at(scr,f);ctx.save();
+ const back=at(scr,f+.01)[0]<v[0]-.2;ctx.translate(v[0],v[1]);if(back)ctx.scale(-1,1);
+ const u=s>.6?1.5:1.05;f<roadStops[2].f-.002?jeep(0,-4,u,f*900):hiker(0,-3,u*1.15,f*700);ctx.restore();
+ edge(1);edge(H-1);
+}
+
+/* ---------- the climb ---------- */
+const stars=[];{const r=rngOf(61);for(let i=0;i<90;i++)stars.push([r(),r()*.95,1+r()*3])}
+const gust=[];{const r=rngOf(15);for(let i=0;i<46;i++)gust.push([r(),r(),.4+r(),40+r()*110])}
+const climbF=p=>legs(span(p,.13,.86),climbStops);
+const climbK=p=>ss(span(p,.5,.84));
+function drawClimb(p,now){
+ const k=climbK(p);palette(k);ctx.fillStyle=col.paper;ctx.fillRect(0,0,W,H);
+ const wide=W>700,f=climbF(p),tip=at(climbPath,f);
+ const s0=wide?Math.min(H/900,W/1050):Math.max(W/900,H/1500),s1=wide?clamp(H/330,2,3.4):H/420;
+ const z=ss(span(p,.06,.15))*(1-ss(span(p,.88,.99))),s=Math.exp(lerp(Math.log(s0),Math.log(s1),z));
+ const cx=W*(wide?.63:.5),ox=cx-lerp(500,tip[0],z)*s,oy=lerp(H-(wide?840:850)*s,H*(wide?.52:.4)-tip[1]*s,z);
+ if(k>.4){ctx.globalAlpha=span(k,.4,1);stars.forEach(([x,y,r],i)=>{const X=x*W,Y=y*H,q=r*(1+.3*J[i*9+boil*5&511]);pen([[[-q,0],[q,0]],[[0,-q],[0,q]]],X,Y,1,'ink',1.4)});ctx.globalAlpha=1}
+ if(k<.5){ctx.save();paint(hero.sky,span(p,-.1,.05),Math.max(W/1150,H/560),0,-z*40,1.1);ctx.restore()}
+ paint(k2,span(p,-.09,.04),s,ox,oy,clamp(Math.sqrt(s),1,1.7));paint(k2foot,span(p,-.09,.04),s,ox,oy,clamp(Math.sqrt(s),1,1.7));
+ const scr=climbPath.map(q=>[q[0]*s+ox,q[1]*s+oy]);redLine(scr,f,wide?5.5:4.5);
+ climbStops.forEach((c,i)=>{if(f<c.f-.01)return;const q=c.q,x=q[0]*s+ox,y=q[1]*s+oy;
+  if(i<5){tent(x+(z>.5?26:8),y+4,z>.5?1.7:.75,i%2?'gold':'red')}else if(i===5){blob(ring(0,0,6),x,y,1,'red')}else pen([[[0,0],[0,-34],[22,-27],[0,-19]]],x,y,1,'red',3);
+  if(wide&&!(i===0&&z<.5&&f>.5)&&!(z>.5&&y>H*.78))text(`${c.n}  ${c.m.toLocaleString('en')} m`,x+(z>.5?58:i===6?30:26),y+(i===6?-20:6),z>.5?32:24)});
+ if(f<.999){const v=scr[0]&&at(scr,f),back=at(scr,f+.01)[0]<v[0];ctx.save();ctx.translate(...v);if(back)ctx.scale(-1,1);hiker(0,0,z>.5?1.9:1.1,f*260);ctx.restore()}
+ const wind=span(p,.45,.7)*(1-span(p,.94,1)*.6);
+ if(wind>0){ctx.strokeStyle=col.ink;ctx.lineWidth=1.6;ctx.lineCap='round';for(const[x,y,v,l]of gust){ctx.globalAlpha=.4*wind;const X=((x+(still?0:now*.00022*v)+p*2*v)%1.2-.1)*W,Y=y*H;ctx.beginPath();ctx.moveTo(X,Y);ctx.quadraticCurveTo(X+l*.5,Y-7,X+l,Y+4);ctx.stroke()}ctx.globalAlpha=1}
+ palette(0);return k;
+}
+
+/* ---------- page ---------- */
+const fill=(el,stops)=>el.innerHTML=stops.map(s=>`<li><h3>${s.n}</h3><b>${s.m.toLocaleString('en')} metres</b><p>${s.t}</p></li>`).join('');
+fill($('#roadNotes'),roadStops);fill($('#climbNotes'),climbStops);
+const secs=['hero','giants','road','climb'].map(id=>({id,el:$('#'+id)})),alt=$('#alt'),altT=$('#alt span'),links=[...document.querySelectorAll(".top a[href^=\"#\"]")];
+let vh=0,last='',lastY=-1;
+function size(){D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;vh=$('#hero .pin').offsetHeight;secs.forEach(s=>{s.top=s.el.offsetTop;s.h=s.el.offsetHeight});lastY=-1}
+const note=(el,stops,f,show)=>{let on=-1;if(show)stops.forEach((s,i)=>{if(f>=s.f-.012)on=i});[...el.children].forEach((c,i)=>c.classList.toggle('on',i===on))};
+function render(now){
+ const y=scrollY,t=(now-born)/1000;ctx.setTransform(D,0,0,D,0,0);ctx.globalAlpha=1;palette(0);ctx.fillStyle=col.paper;ctx.fillRect(0,0,W,H);
+ let cur='',k=0,m=0;
+ for(const s of secs){const p=clamp((y-s.top)/(s.h-vh)),off=y<s.top?s.top-y:y>s.top+s.h-vh?s.top+s.h-vh-y:0;
+  if(off>=H||off<=-vh)continue;if(Math.abs(off)<H/2)cur=s.id;
+  ctx.save();ctx.translate(0,off);ctx.beginPath();ctx.rect(0,0,W,Math.max(H,vh));ctx.clip();
+  if(s.id==='hero')drawHero(p,t);else if(s.id==='giants')drawGiants(p);
+  else if(s.id==='road'){drawRoad(p);const f=roadF(p);note($('#roadNotes'),roadStops,f,p>.11);$('#road .intro').classList.toggle('off',p>.06);if(p>.1&&off>-H*.5)m=altAt(f,roadStops)}
+  else{k=drawClimb(p,now);const f=climbF(p);note($('#climbNotes'),climbStops,f,p>.14&&p<.9);$('#climb .intro').classList.toggle('off',p>.06);if(p>.1&&off>-H*.3)m=altK2(at(climbPath,f)[1]);$('#climb').style.cssText=`color:${inkOf(k)};--card:${bgOf(k)};--mark:${k>.365?'#ffb3ab':'#d92f2a'}`}
+  ctx.restore()}
+ const past=y>secs[3].top+secs[3].h-vh*.95,ui=past||k>.365?'#f3f5ff':'#222a52';
+ if(last!==ui)document.documentElement.style.setProperty('--ui',last=ui);
+ alt.style.setProperty('--halo',cur==='climb'?bgOf(k):mix(PAPER,PAPER,0));alt.classList.toggle('on',m>0);if(m)altT.textContent=Math.min(8611,m).toLocaleString('en')+' m';
+ $('.top').style.visibility=y>secs[3].top+secs[3].h-vh*.6?'hidden':'';
+ links.forEach(a=>a.hash==='#'+cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+}
+let bt=0,lm=0;
+function frame(now){if(!born)born=now;const tick=!still&&now-bt>170;if(tick){boil=(boil+1)%4;bt=now}
+ const anim=now-born<3600,mv=mx+my;if(tick||anim||scrollY!==lastY||mv!==lm){if(Math.abs(scrollY-lastY)<1||tick||true)render(now);lastY=scrollY;lm=mv}requestAnimationFrame(frame)}
+addEventListener('resize',size);
+if(!still)addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/W-.5;my=e.clientY/H-.5}},{passive:true});
+links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=secs.find(s=>'#'+s.id===a.hash);scrollTo({top:s.top,behavior:still?'auto':'smooth'})}));
+let going=0;const stop=()=>going=0;['wheel','touchstart','keydown','pointerdown'].forEach(e=>addEventListener(e,stop,{passive:true}));
+$('#down').addEventListener('click',()=>{if(still)return scrollTo(0,0);const y0=scrollY,t0=performance.now();going=1;const go=n=>{if(!going)return;const q=span(n,t0,t0+9000);scrollTo(0,y0*(1-ss(q)));if(q<1)requestAnimationFrame(go)};requestAnimationFrame(go)});
+size();window.__render=(t=9e9)=>{born=born||1;size();render(t)};
+(document.fonts?.load('30px "Nanum Pen Script"')||Promise.resolve()).finally(()=>{size();requestAnimationFrame(frame)});
+}
+</script>
+</body>
+</html>

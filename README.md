@@ -1,23 +1,21 @@
 # Beauty of Baltistan
 
-A curated collection of independent `4K` multi-plane 2.5D parallax storytelling websites celebrating the landscapes, heritage, culture, and seasons of Gilgit-Baltistan.
+A gallery of three hand-built websites about Gilgit-Baltistan.
 
-## Independent Websites in This Collection
-
-| Site | Path | Description |
+| Site | Folder | What it is |
 | --- | --- | --- |
-| **Beauty of Baltistan (Home)** | `/` | Main collection landing page introducing each independent build |
-| **Skardu: Heritage, Culture, Sports & Independence** | `/skardu-heritage/` | Six-scene `4K` parallax story covering Kharpocho Fort, Shigar Fort, Manthal Buddha Rock, Balti *Ghaspa* sword dance, freestyle mountain polo, Sarfaranga Rally, and August 14, 1948 liberation |
-| **Four Seasons of Gilgit-Baltistan** | `/seasons-of-gb/` | Six-scene `4K` parallax story with season-reactive flowing petals, golden autumn leaves, and falling winter snow across Skardu, Khaplu, Shigar, Hunza, and Deosai |
+| The Line to K2 | `line-to-k2/` | A hand-drawn journey. One red pencil line runs from Skardu to the summit of K2 as you scroll. |
+| Four Seasons | `seasons-of-gb/` | A painted truck drives one road through spring, summer, autumn and winter as you scroll. |
+| Skardu Heritage | `skardu-heritage/` | One unbroken walk: through a fort gate, a lantern-lit lane, a timber hall and an ice cave to a lake under the stars. |
 
-## Local Preview
+## Run it
 
 ```bash
 npm start
 ```
 
-Open `http://localhost:5173/` for the main landing page, `http://localhost:5173/skardu-heritage/` for Skardu Heritage, or `http://localhost:5173/seasons-of-gb/` for Four Seasons of Gilgit-Baltistan.
+Then open `http://localhost:5173/`. There is no build step and nothing to install beyond Node.js.
 
-## Adding More Websites
+## Add another site
 
-Each website lives in its own self-contained subdirectory (`<site-slug>/index.html`, `styles.css`, `app.js`, `assets/`). To add a new Gilgit-Baltistan site, drop its folder at the repository root and add a new showcase section in `index.html`.
+Put it in its own folder, add a screenshot to `previews/`, and copy one `<article class="card">` block in `index.html`.

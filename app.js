@@ -1,102 +1,48 @@
 (() => {
-  const prefersReducedMotion =
-    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (still) return;
 
-  // Sticky topbar state + hero subtle scroll parallax
-  const topbar = document.getElementById('topbar');
-  const heroBg = document.getElementById('heroBg');
+  document.querySelectorAll('.card').forEach((card) => {
+    const shots = [...card.querySelectorAll('.shots img')];
+    let timer = 0;
+    let n = 0;
 
-  function onScroll() {
-    const y = window.scrollY;
-    topbar.classList.toggle('is-scrolled', y > 36);
-    if (!prefersReducedMotion && heroBg && y < window.innerHeight * 1.4) {
-      heroBg.style.transform = `translate3d(0, ${(y * 0.22).toFixed(1)}px, 0) scale(${(1 + y * 0.00012).toFixed(4)})`;
-    }
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+    /* flick through pictures from inside the site */
+    const play = () => {
+      if (timer) return;
+      shots.forEach((s) => { if (s.dataset.src) { s.src = s.dataset.src; delete s.dataset.src; } });
+      const step = () => {
+        n = (n + 1) % shots.length;
+        if (!shots[n].complete) return;
+        card.classList.add('live');
+        shots.forEach((s, i) => s.classList.toggle('show', i === n));
+      };
+      timer = setInterval(step, 1900);
+      if (mouse) setTimeout(() => timer && step(), 350);
+    };
+    const stop = () => {
+      clearInterval(timer);
+      timer = 0;
+      n = 0;
+      card.classList.remove('live');
+    };
 
-  // Scroll-reveal observer
-  const revealEls = document.querySelectorAll('.rv');
-  if ('IntersectionObserver' in window && !prefersReducedMotion) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in');
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -4% 0px' }
-    );
-    revealEls.forEach((el) => io.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add('in'));
-  }
-
-  // Interactive thumbnail preview switchers (kept strictly per independent site section)
-  document.querySelectorAll('.thumb-strip').forEach((strip) => {
-    const buttons = strip.querySelectorAll('.thumb');
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const targetId = btn.getAttribute('data-target');
-        const img = document.getElementById(targetId);
-        if (!img) return;
-        img.src = btn.getAttribute('data-src');
-        img.alt = btn.getAttribute('data-alt') || img.alt;
-        buttons.forEach((b) => b.classList.toggle('is-active', b === btn));
+    if (mouse) {
+      card.addEventListener('pointerenter', play);
+      card.addEventListener('focusin', play);
+      card.addEventListener('focusout', stop);
+      /* tilt toward the pointer, like touching a hanging frame */
+      card.addEventListener('animationend', () => { card.style.animation = 'none'; card.style.transition = 'transform .35s ease-out'; });
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 9).toFixed(2)}deg) rotate(${(-x * 1.2).toFixed(2)}deg)`;
       });
-    });
+      card.addEventListener('pointerleave', () => { stop(); card.style.transform = ''; });
+    } else {
+      new IntersectionObserver(([e]) => (e.isIntersecting ? play() : stop()), { threshold: 0.7 }).observe(card);
+    }
   });
-
-  // Subtle floating high-altitude snow/gold motes in hero canvas
-  const canvas = document.getElementById('heroCanvas');
-  if (canvas && !prefersReducedMotion) {
-    const ctx = canvas.getContext('2d');
-    let cw = 0;
-    let ch = 0;
-    const motes = [];
-
-    function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cw = canvas.clientWidth;
-      ch = canvas.clientHeight;
-      canvas.width = Math.round(cw * dpr);
-      canvas.height = Math.round(ch * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-
-    for (let i = 0; i < 38; i++) {
-      motes.push({
-        x: Math.random() * (cw || 1440),
-        y: Math.random() * (ch || 900),
-        r: 1.2 + Math.random() * 2.4,
-        vx: -0.25 + Math.random() * 0.5,
-        vy: 0.25 + Math.random() * 0.55,
-        phase: Math.random() * Math.PI * 2,
-      });
-    }
-
-    function loop() {
-      ctx.clearRect(0, 0, cw, ch);
-      for (const m of motes) {
-        m.phase += 0.015;
-        m.x += m.vx + Math.sin(m.phase) * 0.25;
-        m.y += m.vy;
-        if (m.y > ch + 10) m.y = -10;
-        if (m.x < -10) m.x = cw + 10;
-        if (m.x > cw + 10) m.x = -10;
-        ctx.fillStyle = 'rgba(244, 238, 227, 0.42)';
-        ctx.beginPath();
-        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      requestAnimationFrame(loop);
-    }
-    requestAnimationFrame(loop);
-  }
 })();

@@ -3,199 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Beauty of Baltistan - Gilgit-Baltistan Interactive Collection</title>
-  <meta name="description" content="Beauty of Baltistan: an expanding collection of independent 4K multi-plane parallax websites exploring Skardu heritage, culture, sports, independence, and the four seasons of Gilgit-Baltistan." />
-  <meta name="theme-color" content="#0c151a" />
+  <title>Beauty of Baltistan</title>
+  <meta name="description" content="A gallery of three websites about Gilgit-Baltistan: The Line to K2, Four Seasons, and Skardu Heritage." />
+  <meta name="theme-color" content="#0e525b" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@700&family=Rozha+One&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="topbar" id="topbar">
-    <div class="container topbar__inner">
-      <a class="brand" href="#top">
-        <svg class="brand__mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <rect x="1.5" y="1.5" width="33" height="33" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.2" />
-          <path d="M6 25 L13.5 13 L18.5 19.5 L24 10.5 L30.5 25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M8 29 H28" stroke="#df8a4c" stroke-width="1.6" stroke-linecap="round" />
-        </svg>
-        <span>Beauty of Baltistan</span>
-      </a>
-      <nav class="topnav" aria-label="Collection sections">
-        <a href="#skardu-heritage">Skardu Heritage</a>
-        <a href="#seasons-of-gb">Four Seasons</a>
-        <a href="#expanding-archive">Archive</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="top">
-    <!-- HERO -->
-    <section class="hero" aria-label="Beauty of Baltistan Hero">
-      <div class="hero__bg" id="heroBg">
-        <img src="skardu-heritage/assets/layers/s1-scene-3840.webp" alt="Twilight over Skardu valley and the snow-crowned Karakoram range" width="3840" height="2160" fetchpriority="high" />
+  <svg class="hills" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 420V240L90 190 170 225 300 105 365 160 430 120 560 230 660 175 760 60 815 110 860 90 985 225 1090 165 1180 215 1290 120 1440 235V420Z" fill="#0b4650" />
+    <path d="M0 420V330L140 265 260 320 420 235 540 310 700 250 860 335 1010 260 1150 325 1310 250 1440 310V420Z" fill="#083a43" />
+  </svg>
+  <h1>Beauty of Baltistan</h1>
+  <main class="wall">
+    <article class="card" style="--n:0">
+      <div class="shots">
+        <img src="previews/k2-1.webp" alt="The Line to K2 homepage, a hand-drawn mountain in pen and crayon" width="1200" height="900" />
+        <img data-src="previews/k2-2.webp" alt="" /><img data-src="previews/k2-3.webp" alt="" />
       </div>
-      <div class="hero__scrim" aria-hidden="true"></div>
-      <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
-
-      <div class="container hero__content">
-        <h1 class="hero__title rv">Beauty of <em>Baltistan</em></h1>
-        <p class="hero__lede rv" style="--d: 0.1s">
-          An expanding collection of independent, full-screen 4K parallax storytelling websites celebrating the forts, living culture, mountain sports, liberation history, and four vivid seasons of Gilgit-Baltistan.
-        </p>
-        <div class="hero__actions rv" style="--d: 0.2s">
-          <a class="btn btn--solid" href="#skardu-heritage">Explore Collection</a>
-          <a class="btn btn--ghost" href="#seasons-of-gb">Jump to Four Seasons</a>
-        </div>
+      <div class="foot"><h2>The Line to K2</h2><a href="line-to-k2/index.html" aria-label="Open The Line to K2">Open site</a></div>
+    </article>
+    <article class="card" style="--n:1">
+      <div class="shots">
+        <img src="previews/seasons-1.webp" alt="Four Seasons homepage, a painted truck on a road through spring, summer, autumn and winter" width="1200" height="900" />
+        <img data-src="previews/seasons-2.webp" alt="" /><img data-src="previews/seasons-3.webp" alt="" />
       </div>
-    </section>
-
-    <!-- DEDICATED SECTION 1: SKARDU HERITAGE -->
-    <section class="showcase showcase--heritage" id="skardu-heritage" aria-labelledby="heritageHeading">
-      <div class="container">
-        <div class="showcase__grid">
-          <div class="showcase__copy rv">
-            <p class="showcase__tag">Independent Experience - Skardu &amp; Baltistan</p>
-            <h2 class="showcase__title" id="heritageHeading">Skardu: Heritage, Culture, Sports &amp; Independence</h2>
-            <p class="showcase__desc">
-              A six-scene 4K multi-plane parallax journey through Skardu's centuries-old strongholds, living Balti traditions, high-altitude sports, and the liberation of Skardu Fort on August 14, 1948.
-            </p>
-            <ul class="highlights">
-              <li><strong>Historic Places:</strong> Kharpocho Fort (16th c.), Shigar Fort (Fong-Khar), and the 8th-century Manthal Buddha Rock.</li>
-              <li><strong>Balti Culture:</strong> Ghaspa sword dance to dhol and surnai, nating wool caps, cedar craft, and salted paiyu cha.</li>
-              <li><strong>High-Altitude Sports:</strong> Freestyle mountain polo and the 2,226 m Sarfaranga Cold Desert Rally.</li>
-              <li><strong>Independence Day:</strong> August 14, 1948 Skardu liberation and November 1 Gilgit-Baltistan Independence Day.</li>
-            </ul>
-            <div class="showcase__actions">
-              <a class="btn btn--solid" href="skardu-heritage/index.html">Launch Skardu Heritage</a>
-              <a class="btn btn--ghost" href="skardu-heritage/index.html" target="_blank" rel="noopener noreferrer">Open in New Tab</a>
-            </div>
-          </div>
-
-          <div class="showcase__visual rv" style="--d: 0.12s">
-            <a class="preview-stage" href="skardu-heritage/index.html" aria-label="Launch Skardu Heritage website">
-              <img class="preview-stage__main" id="heritageMainImg" src="skardu-heritage/assets/layers/h2-scene-3840.webp" alt="Kharpocho Fort perched on a cliff above Skardu at twilight" loading="lazy" />
-              <span class="preview-stage__cta">Enter Full 4K Experience</span>
-            </a>
-            <div class="thumb-strip" role="group" aria-label="Preview scenes from Skardu Heritage">
-              <button type="button" class="thumb is-active" data-target="heritageMainImg" data-src="skardu-heritage/assets/layers/h2-scene-3840.webp" data-alt="Kharpocho Fort overlooking Skardu and the Indus River">
-                <img src="skardu-heritage/assets/layers/h2-scene-3840.webp" alt="" loading="lazy" />
-                <span>Kharpocho Fort</span>
-              </button>
-              <button type="button" class="thumb" data-target="heritageMainImg" data-src="skardu-heritage/assets/layers/h3-scene-3840.webp" data-alt="Balti musicians and Ghaspa sword dancer in a Skardu courtyard">
-                <img src="skardu-heritage/assets/layers/h3-scene-3840.webp" alt="" loading="lazy" />
-                <span>Balti Culture</span>
-              </button>
-              <button type="button" class="thumb" data-target="heritageMainImg" data-src="skardu-heritage/assets/layers/h4-scene-3840.webp" data-alt="Freestyle mountain polo riders galloping in Skardu">
-                <img src="skardu-heritage/assets/layers/h4-scene-3840.webp" alt="" loading="lazy" />
-                <span>Mountain Polo</span>
-              </button>
-              <button type="button" class="thumb" data-target="heritageMainImg" data-src="skardu-heritage/assets/layers/h5-scene-3840.webp" data-alt="Pakistan flag and Yadgar-e-Shuhada memorial in Skardu">
-                <img src="skardu-heritage/assets/layers/h5-scene-3840.webp" alt="" loading="lazy" />
-                <span>Aug 14, 1948</span>
-              </button>
-            </div>
-          </div>
-        </div>
+      <div class="foot"><h2>Four Seasons</h2><a href="seasons-of-gb/index.html" aria-label="Open Four Seasons">Open site</a></div>
+    </article>
+    <article class="card" style="--n:2">
+      <div class="shots">
+        <img src="previews/skardu-1.webp" alt="Skardu Heritage homepage, a fort gate at blue hour" width="1200" height="900" />
+        <img data-src="previews/skardu-2.webp" alt="" /><img data-src="previews/skardu-3.webp" alt="" />
       </div>
-    </section>
-
-    <!-- DEDICATED SECTION 2: FOUR SEASONS OF GILGIT-BALTISTAN -->
-    <section class="showcase showcase--seasons" id="seasons-of-gb" aria-labelledby="seasonsHeading">
-      <div class="container">
-        <div class="showcase__grid showcase__grid--reverse">
-          <div class="showcase__copy rv">
-            <p class="showcase__tag">Independent Experience - Skardu, Khaplu, Shigar, Hunza &amp; Deosai</p>
-            <h2 class="showcase__title" id="seasonsHeading">Four Seasons of Gilgit-Baltistan</h2>
-            <p class="showcase__desc">
-              A separate six-scene 4K parallax experience tracking how every mountain road, river valley, and orchard transforms across Spring, Summer, Autumn, and Winter - complete with live drifting blossom petals, tumbling autumn leaves, and falling winter snow.
-            </p>
-            <ul class="highlights">
-              <li><strong>Spring (Late Mar - May):</strong> Pink and white apricot and cherry blossoms lining stone roads in Skardu, Chunda, and Hunza.</li>
-              <li><strong>Summer (Jun - Aug):</strong> Lush green poplar avenues, open high passes, and 4,100 m Deosai wildflower plains.</li>
-              <li><strong>Autumn (Late Sep - Early Nov):</strong> Blazing golden, amber, and crimson poplars along the Khaplu and Shyok River road.</li>
-              <li><strong>Winter (Dec - Feb):</strong> Deep powder snow on Katpana dunes, frost-laden pines, and frozen blue Upper Kachura Lake.</li>
-            </ul>
-            <div class="showcase__actions">
-              <a class="btn btn--solid" href="seasons-of-gb/index.html">Launch Four Seasons</a>
-              <a class="btn btn--ghost" href="seasons-of-gb/index.html" target="_blank" rel="noopener noreferrer">Open in New Tab</a>
-            </div>
-          </div>
-
-          <div class="showcase__visual rv" style="--d: 0.12s">
-            <a class="preview-stage" href="seasons-of-gb/index.html" aria-label="Launch Four Seasons of Gilgit-Baltistan website">
-              <img class="preview-stage__main" id="seasonsMainImg" src="seasons-of-gb/assets/layers/g4-scene-3840.webp" alt="Autumn golden poplars along the Khaplu Shyok River road" loading="lazy" />
-              <span class="preview-stage__cta">Enter Full 4K Experience</span>
-            </a>
-            <div class="thumb-strip" role="group" aria-label="Preview seasons from Four Seasons of Gilgit-Baltistan">
-              <button type="button" class="thumb" data-target="seasonsMainImg" data-src="seasons-of-gb/assets/layers/g2-scene-3840.webp" data-alt="Spring apricot blossoms along a stone road in Skardu and Hunza">
-                <img src="seasons-of-gb/assets/layers/g2-scene-3840.webp" alt="" loading="lazy" />
-                <span>Spring</span>
-              </button>
-              <button type="button" class="thumb" data-target="seasonsMainImg" data-src="seasons-of-gb/assets/layers/g3-scene-3840.webp" data-alt="Summer green poplars and wildflowers in Skardu and Deosai">
-                <img src="seasons-of-gb/assets/layers/g3-scene-3840.webp" alt="" loading="lazy" />
-                <span>Summer</span>
-              </button>
-              <button type="button" class="thumb is-active" data-target="seasonsMainImg" data-src="seasons-of-gb/assets/layers/g4-scene-3840.webp" data-alt="Autumn golden poplars along the Khaplu Shyok River road">
-                <img src="seasons-of-gb/assets/layers/g4-scene-3840.webp" alt="" loading="lazy" />
-                <span>Autumn</span>
-              </button>
-              <button type="button" class="thumb" data-target="seasonsMainImg" data-src="seasons-of-gb/assets/layers/g5-scene-3840.webp" data-alt="Winter snow-banked road in Skardu and Upper Kachura">
-                <img src="seasons-of-gb/assets/layers/g5-scene-3840.webp" alt="" loading="lazy" />
-                <span>Winter</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- GROWING ARCHIVE / FUTURE CHAPTERS -->
-    <section class="archive" id="expanding-archive" aria-labelledby="archiveHeading">
-      <div class="container">
-        <div class="archive__head rv">
-          <h2 class="archive__title" id="archiveHeading">Built as a growing Gilgit-Baltistan archive</h2>
-          <p class="archive__desc">Every website in this repository lives in its own isolated folder with dedicated 4K layers, styles, and scripts so new chapters can be added independently without touching existing builds.</p>
-        </div>
-
-        <div class="archive__grid">
-          <a class="archive-card rv" href="skardu-heritage/index.html">
-            <span class="archive-card__status">Live Now</span>
-            <h3 class="archive-card__title">Skardu Heritage</h3>
-            <p class="archive-card__desc">Forts, Balti music, freestyle polo, and August 14, 1948 liberation.</p>
-            <span class="archive-card__link">Open /skardu-heritage/</span>
-          </a>
-
-          <a class="archive-card rv" style="--d: 0.08s" href="seasons-of-gb/index.html">
-            <span class="archive-card__status">Live Now</span>
-            <h3 class="archive-card__title">Four Seasons of GB</h3>
-            <p class="archive-card__desc">Spring blossoms, Summer Deosai, Khaplu Autumn, and Winter snow.</p>
-            <span class="archive-card__link">Open /seasons-of-gb/</span>
-          </a>
-
-          <div class="archive-card archive-card--future rv" style="--d: 0.16s">
-            <span class="archive-card__status archive-card__status--muted">Next Chapter Slot</span>
-            <h3 class="archive-card__title">More Valleys &amp; Stories</h3>
-            <p class="archive-card__desc">Ready for upcoming standalone builds covering Shigar, Khaplu architecture, Karakoram glaciers, and local cuisine.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+      <div class="foot"><h2>Skardu Heritage</h2><a href="skardu-heritage/index.html" aria-label="Open Skardu Heritage">Open site</a></div>
+    </article>
   </main>
-
-  <footer class="footer">
-    <div class="container footer__inner">
-      <span>Beauty of Baltistan - Gilgit-Baltistan Web Collection</span>
-      <div class="footer__links">
-        <a href="skardu-heritage/index.html">Skardu Heritage</a>
-        <a href="seasons-of-gb/index.html">Four Seasons</a>
-        <a href="https://github.com/Waqar-743/Beauty-Of-Baltistan" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
-    </div>
-  </footer>
-
   <script src="app.js"></script>
 </body>
 </html>
