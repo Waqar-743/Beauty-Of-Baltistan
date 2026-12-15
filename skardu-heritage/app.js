@@ -147,6 +147,29 @@
   // Three extra scenes sit between polo and independence. The other scenes keep
   // their own 0-1 timeline (p); x counts 0-EXTRA while the extra scenes play.
   const EXTRA = 0.42;
+  // Positions on the expanded timeline, after each scene's text has appeared.
+  const stops = [0.09, 0.26, 0.47, 0.67, 0.84, 0.98, 1.12, 1.26, 1.42];
+  const index = document.getElementById('scene-index');
+  const grid = index.querySelector('nav');
+  const chapters = [...document.querySelectorAll('.stage .scene')].map((scene, i) => {
+    const button = document.createElement('button');
+    const photo = document.createElement('img');
+    photo.src = scene.querySelector('.layer--scene').src;
+    photo.alt = '';
+    const number = document.createElement('small');
+    number.textContent = String(i + 1).padStart(2, '0');
+    button.append(photo, number, scene.querySelector('h2').textContent);
+    button.addEventListener('click', () => {
+      index.close();
+      // Jump directly to the selected scene without scrubbing through every transition.
+      currentP = targetP = stops[i] / (1 + EXTRA);
+      window.scrollTo(0, currentP * (document.documentElement.scrollHeight - innerHeight));
+      render(currentP);
+    });
+    grid.append(button);
+    return button;
+  });
+
   function render(full) {
     const u = full * (1 + EXTRA);
     const x = clamp(u - 0.74, 0, EXTRA);
@@ -235,7 +258,7 @@
         0
       );
       // Tuck cedar pillar cleanly to far-right outer border at rest so Kharpocho Fort is 100% open
-      const pillarRestX = lerp(14.5, 10.5, local) * motion + px * 3.2;
+      const pillarRestX = lerp(1.5, -3, local) * motion + px * 3.2;
       setLayerTransform(
         els.h2Near,
         pillarRestX - t2 * 136 * motion,
@@ -487,7 +510,17 @@
     document.querySelectorAll('dialog[open]').forEach((openDlg) => {
       if (openDlg !== dlg) openDlg.close();
     });
+    if (dlg === index) {
+      const position = currentP * (1 + EXTRA);
+      const nearest = stops.reduce((best, stop, i) =>
+        Math.abs(stop - position) < Math.abs(stops[best] - position) ? i : best, 0);
+      chapters.forEach((button, i) => {
+        if (i === nearest) button.setAttribute('aria-current', 'step');
+        else button.removeAttribute('aria-current');
+      });
+    }
     dlg.showModal();
+    if (dlg === index) grid.querySelector('[aria-current]').scrollIntoView({ block: 'nearest' });
   }
 
   document.querySelectorAll('[data-open-dialog]').forEach((btn) => {

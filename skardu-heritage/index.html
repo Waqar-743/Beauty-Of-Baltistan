@@ -7,9 +7,7 @@
   <meta name="description" content="A scroll journey through Skardu: forts, music, polo, cold desert, Deosai, Kachura Lake and a sky full of stars." />
   <meta name="theme-color" content="#0d161b" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../fonts/type.css">
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -30,9 +28,9 @@
       <span>Skardu</span>
     </a>
     <div class="corner-actions">
-      <a class="btn btn--ghost" href="../index.html">All sites</a>
+      <a class="btn btn--ghost" href="../index.html#journeys">Journeys</a>
       <button type="button" class="btn btn--ghost" data-open-dialog="places-dialog">Places</button>
-      <button type="button" class="btn btn--solid" data-open-dialog="independence-dialog">1948</button>
+      <button type="button" class="btn btn--solid" data-open-dialog="scene-index" aria-haspopup="dialog">Scenes</button>
     </div>
   </header>
 
@@ -46,12 +44,13 @@
       <!-- SCENE 1: OPENING COVER - SKARDU VALLEY TWILIGHT -->
       <section class="scene" id="scene-1" data-scene="1" aria-label="Skardu Opening">
         <div class="layer-frame">
-          <img class="layer layer--scene" id="s1-scene" src="assets/layers/s1-scene-1920.webp" srcset="assets/layers/s1-scene-1920.webp 1920w, assets/layers/s1-scene-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="Twilight over Skardu valley and Karakoram peaks" width="3840" height="2160" fetchpriority="high" />
+          <img class="layer layer--scene" id="s1-scene" src="../images/twilight.webp" alt="Twilight over Skardu valley and Karakoram peaks" width="1672" height="941" fetchpriority="high" />
           <div class="cover-title-wrap" id="coverTitleWrap">
-            <h1 class="cover-title" id="coverTitle">SKARDU</h1>
+            <h1 class="cover-title" id="coverTitle">Skardu</h1>
+            <p class="cover-note">Scroll through nine scenes ?</p>
           </div>
-          <img class="layer layer--mid" id="s1-mid" src="assets/layers/s1-mid-1920.webp" srcset="assets/layers/s1-mid-1920.webp 1920w, assets/layers/s1-mid-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="" width="3840" height="2160" fetchpriority="high" />
-          <img class="layer layer--near" id="s1-near" src="assets/layers/s1-near-1920.webp" srcset="assets/layers/s1-near-1920.webp 1920w, assets/layers/s1-near-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="" width="3840" height="2160" fetchpriority="high" />
+          <img class="layer layer--mid" id="s1-mid" src="../images/s1-mid.webp" alt="" width="1672" height="941" fetchpriority="high" />
+          <img class="layer layer--near" id="s1-near" src="../images/s1-near.webp" alt="" width="1672" height="941" fetchpriority="high" />
         </div>
         <div class="beat beat--center-top" id="beat-1">
           <h2 class="beat__title">Where the Indus bends</h2>
@@ -66,9 +65,9 @@
       <!-- SCENE 2: HISTORIC STRONGHOLDS - KHARPOCHO FORT, SHIGAR FORT & MANTHAL -->
       <section class="scene" id="scene-2" data-scene="2" aria-label="Historic Places of Skardu">
         <div class="layer-frame">
-          <img class="layer layer--scene" id="h2-scene" src="assets/layers/h2-scene-1920.webp" srcset="assets/layers/h2-scene-1920.webp 1920w, assets/layers/h2-scene-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="Kharpocho Fort perched on a granite cliff above Skardu and the Indus River at twilight" width="3840" height="2160" />
-          <img class="layer layer--mid" id="h2-mid" src="assets/layers/s2-mid-1920.webp" srcset="assets/layers/s2-mid-1920.webp 1920w, assets/layers/s2-mid-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="" width="3840" height="2160" />
-          <img class="layer layer--near" id="h2-near" src="assets/layers/s2-near-1920.webp" srcset="assets/layers/s2-near-1920.webp 1920w, assets/layers/s2-near-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="" width="3840" height="2160" />
+          <img class="layer layer--scene" id="h2-scene" src="../images/fort.webp" alt="Kharpocho Fort perched on a granite cliff above Skardu and the Indus River at twilight" width="1672" height="941" />
+          <img class="layer layer--mid" id="h2-mid" src="../images/s2-mid.webp" alt="" width="1672" height="941" />
+          <img class="layer layer--near" id="h2-near" src="../images/s2-near.webp" alt="" width="1672" height="941" />
         </div>
         <div class="beat beat--left" id="beat-2">
           <h2 class="beat__title">Kharpocho Fort</h2>
@@ -82,9 +81,9 @@
       <!-- SCENE 3: BALTI CULTURE, MUSIC & CRAFT -->
       <section class="scene" id="scene-3" data-scene="3" aria-label="Balti Culture and Traditions">
         <div class="layer-frame">
-          <img class="layer layer--scene" id="h3-scene" src="assets/layers/h3-scene-1920.webp" srcset="assets/layers/h3-scene-1920.webp 1920w, assets/layers/h3-scene-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="Balti musicians playing dhol and surnai as a dancer performs the Ghaspa sword dance in Skardu" width="3840" height="2160" />
-          <img class="layer layer--mid" id="h3-mid" src="assets/layers/h3-mid-1920.webp" srcset="assets/layers/h3-mid-1920.webp 1920w, assets/layers/h3-mid-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="" width="3840" height="2160" />
-          <img class="layer layer--near" id="h3-near" src="assets/layers/h3-near-1920.webp" srcset="assets/layers/h3-near-1920.webp 1920w, assets/layers/h3-near-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="" width="3840" height="2160" />
+          <img class="layer layer--scene" id="h3-scene" src="../images/music.webp" alt="Two Balti musicians playing dhol and surnai" width="1672" height="941" />
+          <img class="layer layer--mid" id="h3-mid" src="../images/h3-mid.webp" alt="" width="1672" height="941" />
+          <img class="layer layer--near" id="h3-near" src="../images/h3-near.webp" alt="" width="1672" height="941" />
         </div>
         <div class="beat beat--left" id="beat-3">
           <h2 class="beat__title">Balti music and craft</h2>
@@ -98,9 +97,9 @@
       <!-- SCENE 4: POPULAR SPORTS - FREESTYLE MOUNTAIN POLO & SARFARANGA RALLY -->
       <section class="scene" id="scene-4" data-scene="4" aria-label="Popular Sports in Skardu">
         <div class="layer-frame">
-          <img class="layer layer--scene" id="h4-scene" src="assets/layers/h4-scene-1920.webp" srcset="assets/layers/h4-scene-1920.webp 1920w, assets/layers/h4-scene-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="Balti riders in woollen caps playing traditional freestyle mountain polo in Skardu" width="3840" height="2160" />
-          <img class="layer layer--mid" id="h4-mid" src="assets/layers/h4-mid-1920.webp" srcset="assets/layers/h4-mid-1920.webp 1920w, assets/layers/h4-mid-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="" width="3840" height="2160" />
-          <img class="layer layer--near" id="h4-near" src="assets/layers/s4-near-1920.webp" srcset="assets/layers/s4-near-1920.webp 1920w, assets/layers/s4-near-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="" width="3840" height="2160" />
+          <img class="layer layer--scene" id="h4-scene" src="../images/polo.webp" alt="Balti riders playing traditional freestyle mountain polo in Skardu" width="1672" height="941" />
+          <img class="layer layer--mid" id="h4-mid" src="../images/h4-mid.webp" alt="" width="1672" height="941" />
+          <img class="layer layer--near" id="h4-near" src="../images/s4-near.webp" alt="" width="1672" height="941" />
         </div>
         <div class="beat beat--right" id="beat-4">
           <h2 class="beat__title">Mountain polo</h2>
@@ -113,8 +112,8 @@
 
       <section class="scene" id="scene-7" data-scene="7" aria-label="The cold desert">
         <div class="layer-frame">
-          <img class="layer layer--scene" id="dunes-scene" src="assets/layers/dunes-scene-1920.webp" srcset="assets/layers/dunes-scene-1920.webp 1920w, assets/layers/dunes-scene-2720.webp 2720w" sizes="max(114vw, 203vh)" alt="Sand dunes and a small blue pool below snow peaks at sunset" width="2720" height="1530" />
-          <img class="layer layer--near" id="dunes-near" src="assets/layers/dunes-near-1920.webp" srcset="assets/layers/dunes-near-1920.webp 1920w, assets/layers/dunes-near-2720.webp 2720w" sizes="max(114vw, 203vh)" alt="" width="2720" height="1530" />
+          <img class="layer layer--scene" id="dunes-scene" src="../images/dunes.webp" alt="Sand dunes below snow peaks at sunset" width="1672" height="941" />
+          <img class="layer layer--near" id="dunes-near" src="../images/dunes-near.webp" alt="" width="1672" height="941" />
         </div>
         <div class="beat beat--left" id="beat-7">
           <h2 class="beat__title">The cold desert</h2>
@@ -124,8 +123,8 @@
 
       <section class="scene" id="scene-8" data-scene="8" aria-label="Deosai plains">
         <div class="layer-frame">
-          <img class="layer layer--scene" id="deosai-scene" src="assets/layers/deosai-scene-1920.webp" srcset="assets/layers/deosai-scene-1920.webp 1920w, assets/layers/deosai-scene-2720.webp 2720w" sizes="max(114vw, 203vh)" alt="Wildflowers on the Deosai plains at sunset" width="2720" height="1530" />
-          <img class="layer layer--near" id="deosai-near" src="assets/layers/deosai-near-1920.webp" srcset="assets/layers/deosai-near-1920.webp 1920w, assets/layers/deosai-near-2720.webp 2720w" sizes="max(114vw, 203vh)" alt="" width="2720" height="1530" />
+          <img class="layer layer--scene" id="deosai-scene" src="../images/deosai.webp" alt="Wildflowers on the Deosai plains at sunset" width="1672" height="941" />
+          <img class="layer layer--near" id="deosai-near" src="../images/deosai-near.webp" alt="" width="1672" height="941" />
         </div>
         <div class="beat beat--center-top" id="beat-8">
           <h2 class="beat__title">Deosai</h2>
@@ -135,8 +134,8 @@
 
       <section class="scene" id="scene-9" data-scene="9" aria-label="Kachura lake">
         <div class="layer-frame">
-          <img class="layer layer--scene" id="lake-scene" src="assets/layers/lake-scene-1920.webp" srcset="assets/layers/lake-scene-1920.webp 1920w, assets/layers/lake-scene-2720.webp 2720w" sizes="max(114vw, 203vh)" alt="Red-roofed cottages beside a turquoise mountain lake at dusk" width="2720" height="1530" />
-          <img class="layer layer--near" id="lake-near" src="assets/layers/lake-near-1920.webp" srcset="assets/layers/lake-near-1920.webp 1920w, assets/layers/lake-near-2720.webp 2720w" sizes="max(114vw, 203vh)" alt="" width="2720" height="1530" />
+          <img class="layer layer--scene" id="lake-scene" src="../images/lake.webp" alt="Red-roofed cottages beside a turquoise mountain lake at dusk" width="1672" height="941" />
+          <img class="layer layer--near" id="lake-near" src="../images/lake-near.webp" alt="" width="1672" height="941" />
         </div>
         <div class="beat beat--left" id="beat-9">
           <h2 class="beat__title">Kachura Lake</h2>
@@ -147,9 +146,9 @@
       <!-- SCENE 5: INDEPENDENCE DAY - AUGUST 14, 1948 & NOVEMBER 1 -->
       <section class="scene" id="scene-5" data-scene="5" aria-label="Skardu Independence Day and Liberation">
         <div class="layer-frame">
-          <img class="layer layer--scene" id="h5-scene" src="assets/layers/h5-scene-1920.webp" srcset="assets/layers/h5-scene-1920.webp 1920w, assets/layers/h5-scene-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="Pakistan flag flying above Skardu valley beside a torch-lit martyrs memorial at twilight" width="3840" height="2160" />
-          <img class="layer layer--mid" id="h5-mid" src="assets/layers/h5-mid-1920.webp" srcset="assets/layers/h5-mid-1920.webp 1920w, assets/layers/h5-mid-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="" width="3840" height="2160" />
-          <img class="layer layer--near" id="h5-near" src="assets/layers/s3-near-1920.webp" srcset="assets/layers/s3-near-1920.webp 1920w, assets/layers/s3-near-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="" width="3840" height="2160" />
+          <img class="layer layer--scene" id="h5-scene" src="../images/flag.webp" alt="Pakistan flag flying above Skardu valley at twilight" width="1672" height="941" />
+          <img class="layer layer--mid" id="h5-mid" src="../images/h5-mid.webp" alt="" width="1672" height="941" />
+          <img class="layer layer--near" id="h5-near" src="../images/s3-near.webp" alt="" width="1672" height="941" />
         </div>
         <div class="beat beat--left" id="beat-5">
           <h2 class="beat__title">August 14, 1948</h2>
@@ -163,10 +162,10 @@
       <!-- SCENE 6: CLOSING FINALE - STARLIGHT OVER SKARDU -->
       <section class="scene" id="scene-6" data-scene="6" aria-label="Skardu Starlight Finale">
         <div class="layer-frame">
-          <img class="layer layer--scene" id="s6-scene" src="assets/layers/s6-scene-1920.webp" srcset="assets/layers/s6-scene-1920.webp 1920w, assets/layers/s6-scene-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="Starry night sky above the glowing town lights of Skardu" width="3840" height="2160" />
-          <img class="layer layer--mid" id="s6-mid" src="assets/layers/s6-mid-1920.webp" srcset="assets/layers/s6-mid-1920.webp 1920w, assets/layers/s6-mid-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="" width="3840" height="2160" />
-          <img class="layer layer--near" id="s6-near-left" src="assets/layers/s6-near-left-1920.webp" srcset="assets/layers/s6-near-left-1920.webp 1920w, assets/layers/s6-near-left-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="" width="3840" height="2160" />
-          <img class="layer layer--near" id="s6-near-right" src="assets/layers/s6-near-right-1920.webp" srcset="assets/layers/s6-near-right-1920.webp 1920w, assets/layers/s6-near-right-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="" width="3840" height="2160" />
+          <img class="layer layer--scene" id="s6-scene" src="../images/night.webp" alt="Starry night sky above the glowing town lights of Skardu" width="1672" height="941" />
+          <img class="layer layer--mid" id="s6-mid" src="../images/s6-mid.webp" alt="" width="1672" height="941" />
+          <img class="layer layer--near" id="s6-near-left" src="../images/s6-near-left.webp" alt="" width="1672" height="941" />
+          <img class="layer layer--near" id="s6-near-right" src="../images/s6-near-right.webp" alt="" width="1672" height="941" />
         </div>
         <div class="beat beat--finale" id="beat-6">
           <h2 class="beat__title">Skardu by starlight</h2>
@@ -183,7 +182,7 @@
       <!-- SOLID ARCHITECTURAL TRANSITION SPINE FOR S2 -> S3 WIPE -->
       <div class="wipe-overlay" id="wipePillarWrap" aria-hidden="true">
         <div class="layer-frame">
-          <img class="layer" id="wipe-pillar" src="assets/layers/s2-near-1920.webp" srcset="assets/layers/s2-near-1920.webp 1920w, assets/layers/s2-near-3840.webp 3840w" sizes="max(114vw, 203vh)" alt="" width="3840" height="2160" />
+          <img class="layer" id="wipe-pillar" src="../images/s2-near.webp" alt="" width="1672" height="941" />
         </div>
       </div>
 
@@ -200,7 +199,7 @@
       </div>
       <button type="button" class="modal__close" data-close-dialog aria-label="Close historic places">Close</button>
     </div>
-    <img class="modal__photo" loading="lazy" src="assets/layers/h2-scene-1920.webp" alt="" width="1920" height="1080" />
+    <img class="modal__photo" loading="lazy" src="../images/fort.webp" alt="" width="1672" height="941" />
     <div class="modal__grid">
       <article class="info-card">
         <h3 class="info-card__title">Kharpocho Fort (King of Forts)</h3>
@@ -233,7 +232,7 @@
       </div>
       <button type="button" class="modal__close" data-close-dialog aria-label="Close culture guide">Close</button>
     </div>
-    <img class="modal__photo" loading="lazy" src="assets/layers/h3-scene-1920.webp" alt="" width="1920" height="1080" />
+    <img class="modal__photo" loading="lazy" src="../images/music.webp" alt="" width="1672" height="941" />
     <div class="modal__grid">
       <article class="info-card">
         <h3 class="info-card__title">Ghaspa Sword Dance &amp; Folk Music</h3>
@@ -266,7 +265,7 @@
       </div>
       <button type="button" class="modal__close" data-close-dialog aria-label="Close sports guide">Close</button>
     </div>
-    <img class="modal__photo" loading="lazy" src="assets/layers/h4-scene-1920.webp" alt="" width="1920" height="1080" />
+    <img class="modal__photo" loading="lazy" src="../images/polo.webp" alt="" width="1672" height="941" />
     <div class="modal__grid">
       <article class="info-card">
         <h3 class="info-card__title">Freestyle Mountain Polo</h3>
@@ -299,7 +298,7 @@
       </div>
       <button type="button" class="modal__close" data-close-dialog aria-label="Close independence timeline">Close</button>
     </div>
-    <img class="modal__photo" loading="lazy" src="assets/layers/h5-scene-1920.webp" alt="" width="1920" height="1080" />
+    <img class="modal__photo" loading="lazy" src="../images/flag.webp" alt="" width="1672" height="941" />
     <div class="modal__grid">
       <article class="info-card">
         <h3 class="info-card__title">November 1, 1947</h3>
@@ -324,6 +323,13 @@
     </div>
   </dialog>
 
+  <dialog class="modal" id="scene-index" aria-labelledby="index-title">
+    <div class="modal__head">
+      <h2 class="modal__title" id="index-title">Skardu in nine scenes</h2>
+      <button class="modal__close" data-close-dialog>Close</button>
+    </div>
+    <nav class="scene-grid" aria-label="Jump to a scene"></nav>
+  </dialog>
   <script src="app.js"></script>
 </body>
 </html>

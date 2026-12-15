@@ -1,21 +1,17 @@
-# Beauty of Baltistan
+﻿# Beauty of Baltistan
 
-A gallery of three hand-built websites about Gilgit-Baltistan.
+An interactive collection of three journeys through Gilgit-Baltistan.
 
-| Site | Folder | What it is |
-| --- | --- | --- |
-| The Line to K2 | `line-to-k2/` | A hand-drawn journey. One red pencil line runs from Skardu to the summit of K2 as you scroll. |
-| Four Seasons | `seasons-of-gb/` | A first-person walk through one year as you scroll: blossom road, garden, autumn trees, village, snowy trail, summit. |
-| Skardu Heritage | `skardu-heritage/` | Nine layered scenes of Skardu, from Kharpocho Fort to mountain polo, the cold desert and Kachura Lake. |
+- **The Line to K2** follows a red pencil line from Skardu to the summit on an illustrated canvas.
+- **Four Seasons** pairs an apricot blossom cover with a scroll-controlled film. Use the walk button or jump between six stops.
+- **Skardu Heritage** moves through nine layered scenes with additional reading on places, culture, sport and history. Open Scenes to jump directly to a chapter.
 
-## Run it
+## Run locally
 
-```bash
-npm start
-```
+Run `npm start` from the repository root and open the URL printed in the terminal. The server tries port 5173 first and switches to a free port if needed. No build or dependency installation is required. Serve the whole repository so each story can load the shared fonts and images.
 
-Then open `http://localhost:5173/`. There is no build step and nothing to install beyond Node.js.
+## Artwork
 
-## Add another site
+The WebP scenes and transparent foregrounds in `images/` are AI-generated interpretations of real places. The K2 sketchbook is drawn in code. Four Seasons uses the original wide and tall film segments. The optional wind sound on the homepage is synthesized locally using Web Audio.
 
-Put it in its own folder, add a screenshot to `previews/`, and copy one `<article class="card">` block in `index.html`.
+Use the arrows or swipe across the cover to change landscapes. To add a journey, add a link inside the gallery in the root HTML and include a cover image. The original screenshots and unused artwork remain in their source folders for reference.

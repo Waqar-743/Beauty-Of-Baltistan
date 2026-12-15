@@ -1,46 +1,90 @@
-<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Beauty of Baltistan</title>
-  <meta name="description" content="A gallery of three websites about Gilgit-Baltistan: The Line to K2, Four Seasons, and Skardu Heritage." />
-  <meta name="theme-color" content="#0e525b" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@700&family=Rozha+One&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beauty of Baltistan — Three journeys through Gilgit-Baltistan</title>
+  <meta name="description" content="Follow a pencil line up K2, walk through four seasons and explore Skardu’s heritage in three interactive stories from northern Pakistan.">
+  <meta name="theme-color" content="#13272c">
+  <link rel="icon" href="favicon.svg">
+  <link rel="preload" as="image" href="images/hero.webp">
+  <link rel="stylesheet" href="fonts/type.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
 </head>
 <body>
-  <svg class="hills" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 420V240L90 190 170 225 300 105 365 160 430 120 560 230 660 175 760 60 815 110 860 90 985 225 1090 165 1180 215 1290 120 1440 235V420Z" fill="#0b4650" />
-    <path d="M0 420V330L140 265 260 320 420 235 540 310 700 250 860 335 1010 260 1150 325 1310 250 1440 310V420Z" fill="#083a43" />
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="ridge" viewBox="0 0 60 40">
+      <circle cx="39" cy="12" r="7" fill="#ffcc88" stroke="none"/>
+      <path d="M1 34 15 17 20 22 30 6 42 25 47 19 59 34M10 34 20 22M13 34 30 6M23 26 30 17 33 22 35 20 44 34M31 34 38 28 41 30 47 19M2 37Q26 31 58 37" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12H21M13 4l8 8-8 8"/></symbol>
   </svg>
-  <h1>Beauty of Baltistan</h1>
-  <main class="wall">
-    <article class="card" style="--n:0">
-      <div class="shots">
-        <img src="previews/k2-1.webp" alt="The Line to K2 homepage, a hand-drawn mountain in pen and crayon" width="1200" height="900" />
-        <img data-src="previews/k2-2.webp" alt="" /><img data-src="previews/k2-3.webp" alt="" />
+  <main>
+    <section class="hero" id="top" aria-label="Landscapes of Gilgit-Baltistan">
+      <div class="views" aria-hidden="true">
+        <img class="active" src="images/hero.webp" alt="" fetchpriority="high">
+        <img src="images/k2.webp" alt="" fetchpriority="low">
+        <img src="images/spring.webp" alt="" fetchpriority="low">
+        <img src="images/lake.webp" alt="" fetchpriority="low">
       </div>
-      <div class="foot"><h2>The Line to K2</h2><a href="line-to-k2/index.html" aria-label="Open The Line to K2">Open site</a></div>
-    </article>
-    <article class="card" style="--n:1">
-      <div class="shots">
-        <img src="previews/seasons-1.webp" alt="Four Seasons homepage, a country road under apricot blossom" width="1200" height="900" />
-        <img data-src="previews/seasons-2.webp" alt="" /><img data-src="previews/seasons-3.webp" alt="" />
+      <header>
+        <a class="brand" href="#top"><svg aria-hidden="true"><use href="#ridge"/></svg>Baltistan</a>
+        <nav aria-label="Main">
+          <a href="#journeys">Journeys</a>
+          <button id="about" aria-haspopup="dialog">About</button>
+          <button id="sound" aria-pressed="false" aria-label="Ambient sound">
+            <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="sound-label">Sound off</span>
+          </button>
+        </nav>
+      </header>
+      <div class="intro">
+        <p class="eyebrow">Gilgit-Baltistan, Pakistan</p>
+        <h1>Beauty <em>of</em><br>Baltistan</h1>
+        <a class="explore" href="#journeys">Explore journeys <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
-      <div class="foot"><h2>Four Seasons</h2><a href="seasons-of-gb/index.html" aria-label="Open Four Seasons">Open site</a></div>
-    </article>
-    <article class="card" style="--n:2">
-      <div class="shots">
-        <img src="previews/skardu-1.webp" alt="Skardu Heritage homepage, the Skardu valley at twilight" width="1200" height="900" />
-        <img data-src="previews/skardu-2.webp" alt="" /><img data-src="previews/skardu-3.webp" alt="" />
+      <div class="bar">
+        <div class="controls">
+          <button aria-label="Previous landscape"><svg><use href="#arrow"/></svg></button>
+          <button aria-label="Next landscape"><svg><use href="#arrow"/></svg></button>
+          <span id="number">01</span><span class="track"></span><span>04</span>
+        </div>
+        <p class="location" aria-live="polite" aria-atomic="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10Q20 15 12 22Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><span>Skardu Valley</span></p>
       </div>
-      <div class="foot"><h2>Skardu Heritage</h2><a href="skardu-heritage/index.html" aria-label="Open Skardu Heritage">Open site</a></div>
-    </article>
+    </section>
+    <section id="journeys" aria-labelledby="collection">
+      <p class="eyebrow">The collection</p>
+      <h2 id="collection">Choose a <em>journey</em></h2>
+      <div class="gallery">
+        <a href="line-to-k2/index.html">
+          <figure><img loading="lazy" src="images/k2.webp" alt="Alpenglow on K2"></figure>
+          <small>01 &nbsp; / &nbsp; Sketchbook</small>
+          <h3>The Line to K2 <svg><use href="#arrow"/></svg></h3>
+          <p>Follow a red pencil line from Skardu across the Baltoro Glacier to the summit.</p>
+        </a>
+        <a href="seasons-of-gb/index.html">
+          <figure><img loading="lazy" src="images/spring.webp" alt="A path through apricot blossom"></figure>
+          <small>02 &nbsp; / &nbsp; Film</small>
+          <h3>Four Seasons <svg><use href="#arrow"/></svg></h3>
+          <p>Walk a year in the mountains, from the first apricot blossoms to a snowbound trail.</p>
+        </a>
+        <a href="skardu-heritage/index.html">
+          <figure><img loading="lazy" src="images/fort.webp" alt="Kharpocho Fort above the valley"></figure>
+          <small>03 &nbsp; / &nbsp; Visual essay</small>
+          <h3>Skardu Heritage <svg><use href="#arrow"/></svg></h3>
+          <p>Meet Skardu through its musicians, polo riders and the fort above the Indus.</p>
+        </a>
+      </div>
+    </section>
   </main>
-  <script src="app.js"></script>
+  <footer>Beauty of Baltistan <a href="#top">Back to top ↑</a></footer>
+  <dialog aria-labelledby="info">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <p class="eyebrow">About this project</p>
+    <h2 id="info">Beauty <em>of</em> Baltistan</h2>
+    <p>Three ways to see northern Pakistan. Trace a climber’s route in a sketchbook, wander through a changing landscape on film, or linger over the stories of Skardu.</p>
+    <p>Scroll at your own pace. The landscapes are AI-generated interpretations of real places.</p>
+  </dialog>
 </body>
 </html>

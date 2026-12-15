@@ -1,17 +1,17 @@
 /* Four Seasons: one continuous walk, driven by the scroll */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: #1b2420; }
-body { color: #fff; font: 700 16px/1.3 "Figtree", "Segoe UI", sans-serif; overflow-x: clip; }
+body { color: #fff; font: 700 16px/1.3 DM, "Segoe UI", sans-serif; overflow-x: clip; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
 .stage { position: fixed; inset: 0; overflow: hidden; }
-.view { position: absolute; inset: 0; background: url(assets/walk/start.webp) center / cover; will-change: transform; }
+.view { position: absolute; inset: 0; background: url(../images/spring.webp) center / cover; will-change: transform; }
 .view video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; }
 #fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 /* words stand on the path ahead; you walk up to them and through them */
-.word { position: absolute; left: 0; right: 0; top: 40%; text-align: center; white-space: nowrap; pointer-events: none; visibility: hidden; transform-origin: 50% 60%; will-change: transform, opacity; font: 400 min(15vw, 30vh)/1 "Gloock", Georgia, serif; text-shadow: 0 .03em .25em rgba(8, 20, 14, .55); }
+.word { position: absolute; left: 0; right: 0; top: 40%; text-align: center; white-space: nowrap; pointer-events: none; visibility: hidden; transform-origin: 50% 60%; will-change: transform, opacity; font: 400 min(15vw, 30vh)/1 Instrument, Georgia, serif; text-shadow: 0 .03em .25em rgba(8, 20, 14, .55); }
 #title { visibility: visible; }
 
 .pill { position: fixed; z-index: 5; display: grid; place-items: center; min-height: 46px; padding: 0 22px; border-radius: 99px; background: #17231d; color: #fff; text-decoration: none; transition: background-color .2s, color .2s; }
@@ -32,3 +32,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .path button { padding: 0; flex: 1; font-size: 13px; min-height: 44px; }
   .go { bottom: 80px; }
 }
+
+/* Fade the new spring cover into the original scroll-controlled film. */
+.view::after { content:""; position:absolute; inset:0; background:linear-gradient(#08191222,#08191255),url(../images/spring.webp) center/cover; opacity:var(--poster,1); pointer-events:none }
+#title { color:#fff9e9 }
+#title em { color:#ffe2ce }
+.pill,.path { font-weight:550 }
+.go { background:#fff9e9 }
+@media(max-width:370px){ .path button { font-size:11px } }

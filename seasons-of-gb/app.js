@@ -177,6 +177,7 @@
     const before = f;
     f = still || Math.abs(aim - f) < 0.02 ? aim : f + (aim - f) * (1 - Math.exp(-dt * 7));
     film(f);
+    view.style.setProperty("--poster", clamp(1 - f / 14, 0, 1));
     place(f);
     air(f, dt, f - before);
 

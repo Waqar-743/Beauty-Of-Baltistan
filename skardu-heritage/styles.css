@@ -8,8 +8,8 @@
   --amber-bright: #eea269;
   --line-light: rgba(244, 238, 227, 0.26);
   --line-subtle: rgba(244, 238, 227, 0.14);
-  --f-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --f-body: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --f-display: Instrument, Georgia, "Times New Roman", serif;
+  --f-body: DM, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -566,4 +566,64 @@ button {
   .btn {
     transition: none;
   }
+}
+
+.cover-title-wrap { flex-direction:column; gap:24px; padding-bottom:4% }
+.cover-title { font-weight:400; text-shadow:0 4px 40px #0b1429aa }
+.cover-note { position:relative; font-size:clamp(10px,1vw,14px); text-transform:uppercase; letter-spacing:.19em; text-shadow:0 1px 5px #000 }
+.btn,.brand-wordmark { border-radius:40px }
+@media (max-width:460px) {
+  .corner-header { gap:6px; padding-inline:10px }
+  .corner-actions { gap:5px }
+  .corner-actions .btn { padding:0 9px }
+  .brand-wordmark__svg { display:none }
+}
+
+/* Keep subjects above their captions, especially in portrait crops. */
+#beat-3, #beat-4, #beat-5 { top:auto; bottom:10dvh }
+.beat__title,.info-card__title,.modal__title { font-weight:400 }
+#beat-3::before,#beat-4::before,#beat-5::before { background:radial-gradient(closest-side,#071822cc,#07182288 60%,transparent) }
+@media(max-aspect-ratio: 4/3) {
+  .layer--scene { width:114vw; left:50%; margin-left:-57vw }
+  #h3-scene { object-position:22% center }
+  #h4-scene { object-position:65% center }
+  #h5-scene { object-position:12% center; transform-origin:20% 15% }
+  #lake-scene { object-position:68% center }
+}
+#s1-near, #h4-mid { mix-blend-mode:multiply }
+
+body:has(dialog[open]) { overflow:hidden }
+.modal { overscroll-behavior:contain }
+.scene-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+  margin-top:22px;
+}
+.scene-grid button {
+  text-align:left;
+  font:400 clamp(20px,2vw,28px)/1.15 var(--f-display);
+}
+.scene-grid img {
+  display:block;
+  width:100%;
+  height:clamp(76px,13dvh,155px);
+  object-fit:cover;
+  margin-bottom:10px;
+}
+.scene-grid small {
+  margin-right:10px;
+  color:var(--amber-bright);
+  font:550 12px var(--f-body);
+  vertical-align:middle;
+}
+.scene-grid button:is(:hover,[aria-current]) { color:var(--amber-bright) }
+.scene-grid [aria-current] img { outline:2px solid; outline-offset:2px }
+@media(max-width:760px){
+  #scene-index { padding:16px }
+  #scene-index .modal__head { align-items:center; gap:8px; padding-bottom:14px }
+  #index-title { font-size:26px }
+  .scene-grid { grid-template-columns:1fr; margin-top:12px; gap:10px }
+  .scene-grid button { display:flex; align-items:center; font-size:21px }
+  .scene-grid img { width:22%; height:54px; margin:0 12px 0 0 }
 }
