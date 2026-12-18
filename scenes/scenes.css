@@ -1,0 +1,65 @@
+body { background:#091b20; color:var(--paper) }
+main {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:100svh;
+  padding:0 var(--edge);
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+}
+.brand img { width:42px }
+#story { align-self:center; padding:48px 0 }
+#story img, #story::before {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:-2;
+  object-fit:cover;
+  object-position:67% center;
+}
+#story img { animation:reveal .65s ease-out, approach 4.8s ease-out }
+#story::before {
+  content:"";
+  z-index:-1;
+  background:linear-gradient(90deg,#051619e8,transparent 72%),
+    linear-gradient(#06171a88,transparent 25%,transparent 64%,#031116db);
+}
+article { animation:rise .75s ease-out }
+h1 { font-size:clamp(76px,min(10vw,16svh),190px); margin:26px 0 }
+h1 em { display:block }
+article p:last-of-type { max-width:min(38vw,42ch); font-size:clamp(16px,1.25vw,22px); text-shadow:0 1px 5px #000 }
+article svg { display:block; width:118px; height:38px; margin-top:28px; color:var(--gold) }
+article path { stroke-dasharray:1; animation:draw 2.6s .25s ease both }
+.bar { padding:22px 0; border-top:1px solid #fff5; font-size:14px }
+nav a { padding:12px 0; opacity:.8; border-bottom:2px solid transparent }
+nav span { margin-left:6px }
+nav [aria-current=page] { color:var(--gold); opacity:1; border-color:currentColor }
+#notes { min-height:44px }
+#sources a { text-decoration:underline; text-underline-offset:3px }
+@keyframes reveal { from { opacity:.25 } }
+@keyframes approach { from { transform:scale(1.065) } }
+@keyframes rise { from { opacity:0; transform:translateY(16px) } }
+@keyframes draw { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
+@media(max-width:900px) {
+  nav span { display:none }
+  nav a { padding-inline:6px }
+  nav { gap:10px }
+}
+@media(max-aspect-ratio: 1/1), (max-width:650px) {
+  header { font-size:14px; padding:16px 0 }
+  .brand img { width:32px }
+  #story { align-self:end; padding:36svh 0 24px }
+  #story img { height:65%; object-position:69% top }
+  #story::before { background:linear-gradient(#06171a99,transparent 19%,transparent 32%,#091b20ef 60%,#091b20 65%) }
+  h1 { font-size:clamp(58px,12vw,100px); margin:16px 0 }
+  h1 em { display:inline }
+  article p:last-of-type { max-width:42ch }
+  article svg { margin-top:14px; width:85px; height:28px }
+  .bar { padding:14px 0; font-size:13px }
+}
+@media(max-width:360px) {
+  nav { gap:0 }
+  .controls button { width:38px; height:38px }
+}

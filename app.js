@@ -1,6 +1,6 @@
 ﻿const hero = document.querySelector('.hero');
 const photos = [...hero.querySelectorAll('.views img')];
-const places = ['Skardu Valley', 'K2, Karakoram', 'Hunza Valley', 'Kachura Lake'];
+const places = ['Skardu Valley', 'K2, Karakoram', 'Hunza Valley', 'Kachura Lake', 'Trango Towers', 'Khaplu', 'Shigar Valley'];
 const [prev, next] = hero.querySelectorAll('.controls button');
 let current = 0;
 

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scenes of Baltistan</title>
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="../fonts/type.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="scenes.css">
+  <script defer src="scenes.js"></script>
+</head>
+<body>
+  <main aria-label="Scenes of Baltistan" aria-roledescription="carousel">
+    <header>
+      <a class="brand" href="../index.html#journeys"><img src="../favicon.svg" alt=""> Baltistan</a>
+      <a href="../index.html#journeys">All journeys</a>
+    </header>
+    <div id="story" aria-live="polite" aria-atomic="true"></div>
+    <div class="bar">
+      <div class="controls">
+        <button aria-label="Previous scene"><svg viewBox="0 0 24 24"><path d="M2 12H21M13 4l8 8-8 8"/></svg></button>
+        <button aria-label="Next scene"><svg viewBox="0 0 24 24"><path d="M2 12H21M13 4l8 8-8 8"/></svg></button>
+      </div>
+      <nav aria-label="Choose scene">
+        <a href="#trango">01 <span>Mountains</span></a>
+        <a href="#khaplu">02 <span>Craft</span></a>
+        <a href="#balti">03 <span>Language</span></a>
+      </nav>
+      <button id="notes" aria-haspopup="dialog">Scene notes +</button>
+    </div>
+  </main>
+  <dialog aria-labelledby="title">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <p class="eyebrow">Scene notes</p>
+    <h2 id="title"></h2>
+    <p id="detail"></p>
+    <p id="sources"></p>
+    <p>The scene is an AI-generated illustration. Any people shown are fictional.</p>
+  </dialog>
+</body>
+</html>
